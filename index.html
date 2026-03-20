@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defense Mechanisms NCLEX Mastery Lab — Part 1 | Hilary Homaii</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf8f5; --cream2:#f4f0ea; --cream3:#ece7df; --white:#ffffff;
+  --navy:#1e2d4e; --navy2:#2a3d61; --navy3:#354f7a;
+  --ink:#2c2c3a; --ink2:#4a4a5e; --ink3:#7a7a8c; --ink4:#a8a8b8;
+  --blue:#3b6fd4; --blue-l:#e8eef9; --blue-m:#b8cdf0;
+  --green:#2d9e6b; --green-l:#e6f7f0; --green-m:#a3dfc3;
+  --amber:#d97706; --amber-l:#fef3e2; --amber-m:#fcd89a;
+  --coral:#e05c3a; --coral-l:#fdf0ec; --coral-m:#f4b9a8;
+  --purple:#7c3aed; --purple-l:#f0ecfd; --purple-m:#c4b0f5;
+  --rose:#be185d; --rose-l:#fdf0f6; --rose-m:#f5b8d8;
+  --teal:#0d9488; --teal-l:#e6f7f6; --teal-m:#99dbd7;
+  --r:12px; --rs:8px; --rl:18px; --rxl:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+::selection{background:var(--blue-m);color:var(--navy);}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--cream3);}
+::-webkit-scrollbar-thumb{background:var(--ink4);border-radius:3px;}
+
+/* ─── HEADER ─── */
+.app-header{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1a3560 100%);
+  color:white; padding:20px 24px 0;
+  position:sticky; top:0; z-index:300;
+  box-shadow:0 4px 24px rgba(30,45,78,.35);
+}
+.header-top{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+.brand{flex:1;min-width:200px;}
+.brand-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:3px;}
+.brand-title{font-family:'Playfair Display',serif;font-size:clamp(15px,2.2vw,20px);font-weight:800;color:white;line-height:1.25;}
+.brand-title span{background:linear-gradient(90deg,#fcd89a,#f5b8d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand-part{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px;font-style:italic;}
+.credit-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--rs);padding:9px 14px;text-align:right;flex-shrink:0;}
+.credit-by{font-size:9px;color:rgba(255,255,255,.45);letter-spacing:1px;text-transform:uppercase;}
+.credit-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:white;}
+.credit-role{font-size:9px;color:rgba(255,255,255,.55);margin-top:1px;}
+.search-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:7px 13px;min-width:200px;transition:all .2s;}
+.search-wrap:focus-within{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);}
+.search-wrap input{background:none;border:none;outline:none;color:white;font-family:'DM Sans',sans-serif;font-size:13px;width:100%;}
+.search-wrap input::placeholder{color:rgba(255,255,255,.4);}
+.dmt-btn{background:linear-gradient(135deg,var(--purple),#9d4edd);border:none;color:white;padding:8px 16px;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;box-shadow:0 2px 10px rgba(124,58,237,.4);flex-shrink:0;}
+.dmt-btn:hover{transform:translateY(-1px);box-shadow:0 4px 18px rgba(124,58,237,.5);}
+
+/* ─── NAV ─── */
+.main-nav{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none;}
+.main-nav::-webkit-scrollbar{display:none;}
+.nav-btn{flex-shrink:0;padding:10px 15px;border:none;background:none;color:rgba(255,255,255,.5);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;border-radius:var(--rs) var(--rs) 0 0;}
+.nav-btn:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.07);}
+.nav-btn.active{color:white;border-bottom-color:#fcd89a;background:rgba(255,255,255,.09);}
+
+/* ─── SEARCH OVERLAY ─── */
+.search-overlay{position:fixed;inset:0;background:rgba(30,45,78,.7);z-index:500;display:none;padding:70px 20px 20px;backdrop-filter:blur(5px);}
+.search-overlay.open{display:block;}
+.search-results{background:white;border-radius:var(--rl);max-width:660px;margin:0 auto;overflow:hidden;box-shadow:0 16px 48px rgba(30,45,78,.25);max-height:60vh;overflow-y:auto;}
+.sr-item{padding:13px 18px;border-bottom:1px solid var(--cream3);cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .15s;}
+.sr-item:hover{background:var(--blue-l);}
+.sr-item:last-child{border:none;}
+.sr-name{font-weight:700;font-size:14px;color:var(--navy);}
+.sr-sub{font-size:12px;color:var(--ink3);}
+.sr-close{position:absolute;top:18px;right:20px;background:white;border:1px solid var(--cream3);color:var(--ink2);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+.sr-close:hover{background:var(--coral-l);color:var(--coral);}
+
+/* ─── MAIN ─── */
+.main{padding:26px;max-width:1360px;margin:0 auto;}
+.section{display:none;animation:fadeIn .3s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--navy);margin-bottom:8px;}
+.sec-sub{font-size:14.5px;color:var(--ink2);margin-bottom:22px;line-height:1.65;max-width:760px;}
+
+/* ─── CARDS ─── */
+.card{background:white;border:1px solid var(--cream3);border-radius:var(--r);padding:22px;margin-bottom:18px;box-shadow:0 1px 4px rgba(30,45,78,.07);transition:box-shadow .2s;}
+.card:hover{box-shadow:0 4px 16px rgba(30,45,78,.1);}
+.card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+
+/* ─── HIGHLIGHTS ─── */
+.hl{border-radius:var(--rs);padding:13px 16px;margin:8px 0;font-size:13.5px;line-height:1.65;}
+.hl-title{font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.hl-blue{background:var(--blue-l);border:1px solid var(--blue-m);}
+.hl-blue .hl-title,.hl-blue strong{color:var(--blue);}
+.hl-green{background:var(--green-l);border:1px solid var(--green-m);}
+.hl-green .hl-title,.hl-green strong{color:var(--green);}
+.hl-amber{background:var(--amber-l);border:1px solid var(--amber-m);}
+.hl-amber .hl-title,.hl-amber strong{color:var(--amber);}
+.hl-coral{background:var(--coral-l);border:1px solid var(--coral-m);}
+.hl-coral .hl-title,.hl-coral strong{color:var(--coral);}
+.hl-purple{background:var(--purple-l);border:1px solid var(--purple-m);}
+.hl-purple .hl-title,.hl-purple strong{color:var(--purple);}
+.hl-rose{background:var(--rose-l);border:1px solid var(--rose-m);}
+.hl-rose .hl-title,.hl-rose strong{color:var(--rose);}
+.hl-teal{background:var(--teal-l);border:1px solid var(--teal-m);}
+.hl-teal .hl-title,.hl-teal strong{color:var(--teal);}
+.hl-navy{background:#f0f3fa;border:1px solid #c5d0e8;}
+.hl-navy .hl-title,.hl-navy strong{color:var(--navy);}
+
+/* ─── PILLS ─── */
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.pill{font-size:10.5px;padding:3px 9px;border-radius:11px;font-weight:600;}
+.pill-blue{background:var(--blue-l);color:var(--blue);}
+.pill-green{background:var(--green-l);color:var(--green);}
+.pill-amber{background:var(--amber-l);color:var(--amber);}
+.pill-coral{background:var(--coral-l);color:var(--coral);}
+.pill-purple{background:var(--purple-l);color:var(--purple);}
+.pill-rose{background:var(--rose-l);color:var(--rose);}
+.pill-navy{background:var(--navy);color:white;}
+
+/* ─── BUTTONS ─── */
+.btn{padding:9px 20px;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary{background:var(--navy);color:white;border-color:var(--navy);}
+.btn-primary:hover{background:var(--navy2);}
+.btn-secondary{background:white;color:var(--ink2);border-color:var(--cream3);}
+.btn-secondary:hover{border-color:var(--navy);color:var(--navy);}
+.btn-blue{background:var(--blue);color:white;border-color:var(--blue);}
+.btn-blue:hover{background:#2d5bbd;}
+.btn-green{background:var(--green);color:white;border-color:var(--green);}
+.btn-green:hover{background:#26875a;}
+.btn-amber{background:var(--amber);color:white;border-color:var(--amber);}
+.btn-amber:hover{background:#b45309;}
+
+/* ─── ACCORDION ─── */
+.accordion{margin-bottom:7px;}
+.acc-btn{width:100%;background:var(--cream);border:1px solid var(--cream3);border-radius:var(--rs);padding:12px 17px;text-align:left;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .2s;}
+.acc-btn:hover{background:var(--cream2);border-color:var(--ink4);}
+.acc-btn.open{border-radius:var(--rs) var(--rs) 0 0;border-bottom-color:transparent;background:var(--cream2);}
+.acc-arrow{transition:transform .25s;color:var(--ink3);font-size:13px;}
+.acc-btn.open .acc-arrow{transform:rotate(180deg);}
+.acc-body{background:white;border:1px solid var(--cream3);border-top:none;border-radius:0 0 var(--rs) var(--rs);padding:15px 17px;display:none;font-size:13.5px;line-height:1.7;color:var(--ink2);}
+.acc-body.open{display:block;}
+
+/* ─── MODAL ─── */
+.modal-overlay{position:fixed;inset:0;background:rgba(30,45,78,.55);z-index:600;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border-radius:var(--rxl);width:100%;max-width:820px;box-shadow:0 16px 48px rgba(30,45,78,.22);animation:modalIn .3s ease;}
+@keyframes modalIn{from{opacity:0;scale:.95;}to{opacity:1;scale:1;}}
+.modal-hdr{padding:24px 26px 14px;border-bottom:1px solid var(--cream3);}
+.modal-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.modal-icon{font-size:38px;}
+.modal-name{font-family:'Playfair Display',serif;font-size:clamp(19px,3vw,26px);font-weight:800;color:var(--navy);}
+.modal-close{margin-left:auto;background:var(--cream);border:1px solid var(--cream3);color:var(--ink2);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.modal-close:hover{background:var(--coral-l);color:var(--coral);}
+.modal-tabs{display:flex;gap:2px;overflow-x:auto;padding:10px 26px 0;scrollbar-width:none;}
+.modal-tabs::-webkit-scrollbar{display:none;}
+.m-tab{flex-shrink:0;padding:8px 13px;border:none;background:none;color:var(--ink3);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;text-transform:uppercase;letter-spacing:.5px;}
+.m-tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+.modal-body{padding:18px 26px 26px;max-height:65vh;overflow-y:auto;}
+.m-panel{display:none;}
+.m-panel.active{display:block;}
+
+/* ─── DM LIBRARY ─── */
+.dm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.dm-card{background:white;border:1px solid var(--cream3);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.dm-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--r) var(--r) 0 0;}
+.dm-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(30,45,78,.12);}
+.dm-card.primitive::before{background:linear-gradient(90deg,var(--coral),#f97316);}
+.dm-card.neurotic::before{background:linear-gradient(90deg,var(--amber),#f59e0b);}
+.dm-card.mature::before{background:linear-gradient(90deg,var(--green),#10b981);}
+.dm-emoji{font-size:28px;margin-bottom:10px;display:block;}
+.dm-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.dm-plain{font-size:13px;color:var(--ink2);line-height:1.5;margin-bottom:10px;}
+.dm-hallmark{font-size:12px;background:var(--amber-l);color:var(--amber);border:1px solid var(--amber-m);border-radius:var(--rs);padding:6px 10px;font-weight:600;font-style:italic;line-height:1.4;}
+.dm-btn{margin-top:12px;width:100%;padding:8px;border:1px solid var(--blue-m);background:var(--blue-l);color:var(--blue);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.dm-btn:hover{background:var(--blue);color:white;}
+.filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;}
+.filter-btn{padding:7px 16px;border:1px solid var(--cream3);background:white;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--ink2);}
+.filter-btn:hover,.filter-btn.active{transform:translateY(-1px);}
+.filter-btn.f-all.active{background:var(--navy);color:white;border-color:var(--navy);}
+.filter-btn.f-primitive.active{background:var(--coral);color:white;border-color:var(--coral);}
+.filter-btn.f-neurotic.active{background:var(--amber);color:white;border-color:var(--amber);}
+.filter-btn.f-mature.active{background:var(--green);color:white;border-color:var(--green);}
+
+/* ─── COMPARE ─── */
+.cmp-wrap{background:white;border:1px solid var(--cream3);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 4px rgba(30,45,78,.07);margin-bottom:16px;}
+.cmp-header{display:grid;grid-template-columns:1fr auto 1fr;}
+.cmp-col{padding:20px;}
+.cmp-mid{background:var(--cream2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;min-width:64px;}
+.vs-badge{background:var(--navy);color:white;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.cmp-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:12px;}
+.cmp-item{font-size:13px;padding:6px 0;border-bottom:1px solid var(--cream3);color:var(--ink2);line-height:1.5;}
+.cmp-item:last-child{border:none;}
+.cmp-item.key-item{color:var(--ink);font-weight:600;}
+.cmp-filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.cmp-btn{padding:6px 14px;border:1px solid var(--cream3);background:white;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--ink2);}
+.cmp-btn.active,.cmp-btn:hover{background:var(--navy);color:white;border-color:var(--navy);}
+@media(max-width:600px){.cmp-header{grid-template-columns:1fr;}.cmp-mid{flex-direction:row;padding:8px;}}
+
+/* ─── CLUE GAME ─── */
+.clue-card{background:white;border:1px solid var(--cream3);border-radius:var(--r);padding:22px;box-shadow:0 1px 4px rgba(30,45,78,.07);}
+.clue-scenario{font-size:14.5px;line-height:1.75;color:var(--ink);background:var(--blue-l);border-radius:var(--rs);padding:16px;margin-bottom:18px;border-left:4px solid var(--blue);}
+.clue-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:14px;}
+.clue-opt{padding:10px 14px;border:2px solid var(--cream3);background:var(--cream);border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;color:var(--ink);}
+.clue-opt:hover:not(.locked){border-color:var(--blue-m);background:var(--blue-l);color:var(--blue);}
+.clue-opt.correct{background:var(--green-l);border-color:var(--green);color:var(--green);}
+.clue-opt.wrong{background:var(--coral-l);border-color:var(--coral);color:var(--coral);}
+.clue-opt.show-correct{background:var(--amber-l);border-color:var(--amber);color:var(--amber);}
+.clue-opt.locked{cursor:default;}
+.level-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.lvl-btn{padding:7px 16px;border:1px solid var(--cream3);background:white;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;color:var(--ink3);}
+.lvl-btn.active{background:var(--purple);color:white;border-color:var(--purple);}
+.feedback-wrap{margin-top:12px;display:none;}
+.feedback-wrap.shown{display:block;}
+.q-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+
+/* ─── START HERE HERO ─── */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:var(--rxl);padding:38px;color:white;margin-bottom:22px;position:relative;overflow:hidden;}
+.hero::after{content:'🧠';position:absolute;right:-20px;bottom:-20px;font-size:140px;opacity:.06;pointer-events:none;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,36px);font-weight:900;color:white;margin-bottom:12px;line-height:1.2;}
+.hero-title span{background:linear-gradient(90deg,#fcd89a,#f5b8d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.75);line-height:1.7;max-width:680px;margin-bottom:24px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-btn{padding:12px 22px;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .2s;border:none;}
+.hero-btn-white{background:white;color:var(--navy);}
+.hero-btn-white:hover{background:var(--cream);transform:translateY(-2px);}
+.hero-btn-ghost{background:rgba(255,255,255,.12);color:white;border:2px solid rgba(255,255,255,.3);}
+.hero-btn-ghost:hover{background:rgba(255,255,255,.2);}
+
+/* ─── AVOIDANCE CHIPS ─── */
+.aq-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.aq-chip{padding:9px 17px;border:2px solid var(--cream3);border-radius:22px;font-size:13px;font-weight:600;cursor:pointer;transition:all .25s;color:var(--ink2);background:white;}
+.aq-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(30,45,78,.1);}
+.aq-chip.sel{background:var(--navy);color:white;border-color:var(--navy);}
+
+/* ─── FLOWCHART ─── */
+.flow-row{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;overflow-x:auto;padding:8px;}
+.flow-box{background:white;border:2px solid;border-radius:var(--rs);padding:10px 16px;text-align:center;font-size:12.5px;font-weight:700;min-width:110px;flex-shrink:0;}
+.flow-arrow{font-size:18px;color:var(--ink3);padding:0 4px;flex-shrink:0;}
+
+/* ─── DECISION TOOL MODAL ─── */
+.dmt-overlay{position:fixed;inset:0;background:rgba(30,45,78,.72);z-index:700;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.dmt-overlay.open{display:flex;}
+.dmt-box{background:white;border-radius:var(--rxl);width:100%;max-width:620px;padding:32px;box-shadow:0 16px 48px rgba(30,45,78,.25);animation:modalIn .3s ease;position:relative;max-height:90vh;overflow-y:auto;}
+.dmt-close{position:absolute;top:14px;right:14px;background:var(--cream);border:1px solid var(--cream3);color:var(--ink2);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.dmt-close:hover{background:var(--coral-l);color:var(--coral);}
+.dmt-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.dmt-intro{font-size:13.5px;color:var(--ink2);margin-bottom:18px;line-height:1.6;}
+.dmt-steps{display:flex;gap:5px;margin-bottom:18px;}
+.dmt-dot{width:9px;height:9px;border-radius:50%;background:var(--cream3);transition:all .3s;}
+.dmt-dot.done{background:var(--purple);}
+.dmt-dot.current{background:var(--purple-m);transform:scale(1.4);}
+.dmt-q{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:14px;padding:14px;background:var(--purple-l);border:1px solid var(--purple-m);border-radius:var(--rs);line-height:1.5;}
+.dmt-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.dmt-yes,.dmt-no{padding:13px 18px;border:2px solid;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;}
+.dmt-yes{background:var(--green-l);border-color:var(--green-m);color:var(--green);}
+.dmt-yes:hover{background:var(--green);color:white;border-color:var(--green);}
+.dmt-no{background:var(--coral-l);border-color:var(--coral-m);color:var(--coral);}
+.dmt-no:hover{background:var(--coral);color:white;border-color:var(--coral);}
+.dmt-result{background:linear-gradient(135deg,var(--blue-l),var(--purple-l));border:2px solid var(--purple-m);border-radius:var(--r);padding:22px;display:none;animation:fadeIn .3s ease;}
+.dmt-result.shown{display:block;}
+.dmt-result-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--purple);margin-bottom:10px;}
+.dmt-result-def{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:10px;}
+.dmt-result-ex{font-size:13px;background:white;border-radius:var(--rs);padding:12px;color:var(--ink);font-style:italic;border-left:3px solid var(--purple);}
+.dmt-restart{margin-top:14px;padding:10px 22px;background:var(--navy);color:white;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.dmt-restart:hover{background:var(--navy2);}
+
+/* ─── UTILITY ─── */
+.hidden{display:none!important;}
+.mt8{margin-top:8px;}.mt16{margin-top:16px;}.mt24{margin-top:24px;}
+.mb8{margin-bottom:8px;}.mb16{margin-bottom:16px;}.mb24{margin-bottom:24px;}
+.flex-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+ul.styled{list-style:none;margin-top:8px;}
+ul.styled li{padding:5px 0;font-size:13.5px;color:var(--ink2);border-bottom:1px solid var(--cream3);line-height:1.5;}
+ul.styled li:last-child{border:none;}
+ul.styled li::before{content:'→ ';color:var(--ink4);}
+.sep{height:1px;background:var(--cream3);margin:16px 0;}
+@media(max-width:768px){.app-header{padding:14px 14px 0;}.main{padding:14px;}}
+@media(max-width:480px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}.dmt-choices{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-eyebrow">🧠 NCLEX Mastery Lab</div>
+      <div class="brand-title">Defense Mechanisms <span>Interactive Mastery Lab</span></div>
+      <div class="brand-part">Part 1 of 2 — Library, Compare, Spot the Clue</div>
+    </div>
+    <div class="flex-row" style="gap:10px;flex-wrap:wrap;align-items:center;">
+      <div class="search-wrap">
+        <span style="color:rgba(255,255,255,.4);font-size:14px;">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search mechanism, example, clue…" oninput="handleSearch(this.value)" onfocus="openSearch()">
+      </div>
+      <button class="dmt-btn" onclick="openDMT()">🎯 Decision Tool</button>
+    </div>
+    <div class="credit-box">
+      <div class="credit-by">Designed &amp; Developed by</div>
+      <div class="credit-name">Hilary Homaii</div>
+      <div class="credit-role">Curriculum Developer &amp; Designer</div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <button class="nav-btn active" onclick="showSection('s1',this)">🏠 Start Here</button>
+    <button class="nav-btn" onclick="showSection('s2',this)">📖 What Are They?</button>
+    <button class="nav-btn" onclick="showSection('s3',this)">📚 Library</button>
+    <button class="nav-btn" onclick="showSection('s4',this)">⚖️ Compare</button>
+    <button class="nav-btn" onclick="showSection('s5',this)">🔍 Spot the Clue</button>
+  </nav>
+</header>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay" onclick="if(event.target===this)closeSearch()">
+  <button class="sr-close" onclick="closeSearch()">✕</button>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════════ S1: START HERE ═══════════════════ -->
+<div id="s1" class="section active">
+
+  <div class="hero">
+    <div class="hero-title">Master Defense Mechanisms<br><span>The Right Way</span></div>
+    <div class="hero-sub">Don't just memorize definitions — understand what the mind is protecting itself from. When you understand the emotional logic, no wording change on NCLEX can trick you.</div>
+    <div class="hero-btns">
+      <button class="hero-btn hero-btn-white" onclick="showSection('s3',document.querySelectorAll('.nav-btn')[2])">📚 Open the Library</button>
+      <button class="hero-btn hero-btn-ghost" onclick="showSection('s2',document.querySelectorAll('.nav-btn')[1])">🧠 Understand the Framework</button>
+      <button class="hero-btn hero-btn-ghost" onclick="openDMT()">🎯 Try the Decision Tool</button>
+    </div>
+  </div>
+
+  <div class="grid-2 mb24">
+    <div class="card">
+      <div class="card-title">💡 Why Are Defense Mechanisms Hard on NCLEX?</div>
+      <div class="hl hl-coral">
+        <div class="hl-title">The #1 Student Problem</div>
+        Students memorize definitions but fail because NCLEX <strong>changes the scenario</strong>. Different words, different setting, different person — but the same emotional logic underneath.
+      </div>
+      <div class="hl hl-blue mt8">
+        <div class="hl-title">The Solution</div>
+        Stop memorizing words. Start asking: <strong>"What is this person trying to protect themselves from?"</strong> — anxiety, guilt, shame, an unacceptable impulse, or a painful reality?
+      </div>
+      <div class="hl hl-green mt8">
+        <div class="hl-title">The NCLEX Approach</div>
+        Every question has: <strong>emotional trigger → uncomfortable feeling → behavior that avoids that feeling.</strong> Find the trigger. Find the avoidance. That's your answer.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Ask This Every Time: What Is Being Avoided?</div>
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:14px;">Click what the person is trying to avoid — see which defense mechanisms it points to.</p>
+      <div class="aq-chips">
+        <div class="aq-chip" onclick="selectAvoidance(this,'anxiety')">😰 Anxiety</div>
+        <div class="aq-chip" onclick="selectAvoidance(this,'guilt')">😔 Guilt</div>
+        <div class="aq-chip" onclick="selectAvoidance(this,'conflict')">⚡ Conflict</div>
+        <div class="aq-chip" onclick="selectAvoidance(this,'shame')">🙈 Shame</div>
+        <div class="aq-chip" onclick="selectAvoidance(this,'pain')">💔 Emotional Pain</div>
+        <div class="aq-chip" onclick="selectAvoidance(this,'impulse')">🔥 Unacceptable Impulse</div>
+        <div class="aq-chip" onclick="selectAvoidance(this,'reality')">🌪️ Painful Reality</div>
+      </div>
+      <div id="aqResult" class="hl mt16" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">📊 Three Levels of Defense Mechanisms</div>
+    <div class="grid-3">
+      <div class="hl hl-coral">
+        <div class="hl-title">🔴 Primitive (Immature)</div>
+        <strong>Denial, Splitting, Regression, Fantasy, Introjection</strong><br><br>
+        Keep reality completely out. Seen in early development, severe distress, and personality disorders. Most disruptive to functioning.
+      </div>
+      <div class="hl hl-amber">
+        <div class="hl-title">🟡 Neurotic (Intermediate)</div>
+        <strong>Displacement, Projection, Rationalization, Reaction Formation, Conversion, Repression, Dissociation, Undoing, Intellectualization</strong><br><br>
+        Distort or redirect reality. Most commonly tested on NCLEX. Present in everyday coping under stress.
+      </div>
+      <div class="hl hl-green">
+        <div class="hl-title">🟢 Mature</div>
+        <strong>Sublimation, Humor, Altruism</strong><br><br>
+        Channel energy into acceptable forms. Reduce anxiety without major distortion. NCLEX: "Which is MOST adaptive?" → these are the answers.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">⚠️ Top 8 NCLEX Confusion Traps</div>
+      <ul class="styled">
+        <li><strong>Repression vs Suppression:</strong> One is unconscious, one is deliberate</li>
+        <li><strong>Projection vs Displacement:</strong> Who owns the feeling?</li>
+        <li><strong>Rationalization vs Intellectualization:</strong> Excuse vs emotional distance</li>
+        <li><strong>Reaction Formation vs Suppression:</strong> Reversed vs postponed</li>
+        <li><strong>Sublimation vs Displacement:</strong> Constructive outlet vs different target</li>
+        <li><strong>Denial vs Minimization:</strong> Complete rejection vs partial acknowledgment</li>
+        <li><strong>Conversion vs Somatization:</strong> Specific neurological vs multiple diffuse</li>
+        <li><strong>Regression vs Dependency:</strong> New stress-triggered vs longstanding pattern</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🗺️ Your Study Path — Part 1</div>
+      <div class="grid-2">
+        <div class="hl hl-blue" style="cursor:pointer;" onclick="showSection('s2',document.querySelectorAll('.nav-btn')[1])">
+          <div class="hl-title">Step 1</div><strong>Framework</strong> — Why does the mind use defenses?
+        </div>
+        <div class="hl hl-amber" style="cursor:pointer;" onclick="showSection('s3',document.querySelectorAll('.nav-btn')[2])">
+          <div class="hl-title">Step 2</div><strong>Library</strong> — Deep dive into each mechanism
+        </div>
+        <div class="hl hl-coral" style="cursor:pointer;" onclick="showSection('s4',document.querySelectorAll('.nav-btn')[3])">
+          <div class="hl-title">Step 3</div><strong>Compare</strong> — Side-by-side decision trees
+        </div>
+        <div class="hl hl-purple" style="cursor:pointer;" onclick="showSection('s5',document.querySelectorAll('.nav-btn')[4])">
+          <div class="hl-title">Step 4</div><strong>Spot the Clue</strong> — Identify in scenarios
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ S2: WHAT ARE THEY? ═══════════════════ -->
+<div id="s2" class="section">
+  <div class="sec-title">📖 What Are Defense Mechanisms?</div>
+  <div class="sec-sub">Before memorizing names, understand the psychology. When you understand WHY the mind uses these strategies, recognition becomes intuitive — not rote.</div>
+
+  <div class="grid-2 mb24">
+    <div class="card">
+      <div class="card-title">🧠 Simple Explanation</div>
+      <p style="font-size:14.5px;line-height:1.75;color:var(--ink2);margin-bottom:14px;">
+        Defense mechanisms are <strong style="color:var(--navy)">unconscious psychological strategies</strong> the mind uses to protect itself from anxiety, guilt, shame, or internal conflict it cannot comfortably face.
+      </p>
+      <p style="font-size:14.5px;line-height:1.75;color:var(--ink2);margin-bottom:14px;">
+        Think of them as the mind's <strong style="color:var(--navy)">"automatic airbags"</strong> — they deploy without conscious thought when emotional impact threatens to overwhelm the person.
+      </p>
+      <div class="hl hl-amber">
+        <div class="hl-title">Student-Friendly Explanation</div>
+        Something uncomfortable tries to enter awareness. The mind can't handle it directly. So it does something clever — <strong>it transforms, redirects, reverses, or blocks it.</strong> The person feels better without having to face the real problem.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📚 Key Characteristics</div>
+      <div class="hl hl-blue">
+        <div class="hl-title">Unconscious</div>
+        The person is completely unaware they are using them — except Suppression, which is the only conscious defense.
+      </div>
+      <div class="hl hl-blue mt8">
+        <div class="hl-title">Automatic</div>
+        Deployed without deliberate choice — they just happen in response to internal threat.
+      </div>
+      <div class="hl hl-green mt8">
+        <div class="hl-title">Protective (Short-Term)</div>
+        They reduce anxiety and emotional pain. Without them, overwhelming emotion could prevent functioning.
+      </div>
+      <div class="hl hl-coral mt8">
+        <div class="hl-title">Adaptive OR Maladaptive</div>
+        Context determines this. Short-term use can be healthy. Long-term use that blocks growth or prevents treatment = maladaptive.
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">🔄 The Defense Mechanism Process — Visual Flowchart</div>
+    <div style="background:var(--cream);border-radius:var(--r);padding:18px;overflow-x:auto;">
+      <div class="flow-row">
+        <div class="flow-box" style="border-color:var(--coral);color:var(--coral);">⚡ Trigger<br><small style="color:var(--ink3);font-weight:400;">Event / thought / impulse</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box" style="border-color:var(--amber);color:var(--amber);">😰 Discomfort<br><small style="color:var(--ink3);font-weight:400;">Anxiety / guilt / shame</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box" style="border-color:var(--purple);color:var(--purple);">🧠 Ego Activates<br><small style="color:var(--ink3);font-weight:400;">Unconscious process</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box" style="border-color:var(--blue);color:var(--blue);">🎭 Behavior<br><small style="color:var(--ink3);font-weight:400;">Observable pattern</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box" style="border-color:var(--green);color:var(--green);">✅ Relief<br><small style="color:var(--ink3);font-weight:400;">Anxiety reduced (temp.)</small></div>
+      </div>
+    </div>
+    <div class="hl hl-purple mt16">
+      <div class="hl-title">NCLEX Application of This Flowchart</div>
+      On NCLEX, you are given the <strong>trigger + behavior</strong>. You must identify the defense mechanism that connects them. Ask: "What feeling is this behavior trying to avoid, and HOW is it being avoided?"
+    </div>
+  </div>
+
+  <div class="grid-2 mb24">
+    <div class="card">
+      <div class="card-title">🌱 Adaptive vs Maladaptive</div>
+      <div class="hl hl-green">
+        <div class="hl-title">Adaptive — Helps the Person Cope</div>
+        Short-term use manages overwhelming stress. Allows functioning. <strong>Example:</strong> A surgeon uses humor to process patient loss. A grieving parent channels energy into charity work.
+      </div>
+      <div class="hl hl-coral mt8">
+        <div class="hl-title">Maladaptive — Creates Problems</div>
+        Long-term use prevents growth and problem-solving. <strong>Example:</strong> A patient denies a heart attack diagnosis for months and refuses treatment.
+      </div>
+      <div class="hl hl-amber mt8">
+        <div class="hl-title">Context Is Everything — The NCLEX Key</div>
+        The SAME mechanism can be adaptive or maladaptive. Denial in the first hour of diagnosis = adaptive survival. Denial 6 months later when refusing surgery = maladaptive and dangerous.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Maturity Levels — Accordion Details</div>
+      <div class="accordion">
+        <button class="acc-btn" onclick="toggleAcc(this)">🔴 Primitive / Immature Defenses <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Used in infancy, severe stress, or personality disorders. Operate by blocking reality entirely. <strong>Examples:</strong> Denial (refuses reality completely), Splitting (all-good or all-bad), Regression (returns to childlike behavior), Fantasy (retreats into imagination), Introjection (swallows another person's identity). On NCLEX: associated with psychiatric diagnoses and extreme stress responses.</div>
+      </div>
+      <div class="accordion">
+        <button class="acc-btn" onclick="toggleAcc(this)">🟡 Neurotic / Intermediate Defenses <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Most commonly tested on NCLEX. Acknowledge reality but distort or redirect it. <strong>Examples:</strong> Displacement, Projection, Rationalization, Reaction Formation, Repression, Conversion, Dissociation, Undoing, Intellectualization, Minimization, Compensation. These are present in everyday functioning and in patients coping with illness, loss, or stress.</div>
+      </div>
+      <div class="accordion">
+        <button class="acc-btn" onclick="toggleAcc(this)">🟢 Mature Defenses <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Channel anxiety into constructive, socially acceptable behaviors. <strong>Examples:</strong> Sublimation (unacceptable impulse → art/sport/work), Humor (distance through comedy while acknowledging truth), Altruism (helping others to address own pain). These are healthy coping strategies. NCLEX: "Which is MOST adaptive?" → almost always sublimation, humor, or altruism.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 How NCLEX Tests Defense Mechanisms — 6 Question Types</div>
+    <div class="grid-3">
+      <div class="hl hl-blue"><div class="hl-title">Type 1: Direct Identification</div>"Which defense mechanism is the client demonstrating?" — Identify from a behavior or patient statement.</div>
+      <div class="hl hl-purple"><div class="hl-title">Type 2: Most Adaptive</div>"Which response is most adaptive?" — Sublimation, humor, altruism almost always win over neurotic or primitive options.</div>
+      <div class="hl hl-coral"><div class="hl-title">Type 3: Nursing Response</div>"Which response by the nurse best demonstrates understanding?" — Tests therapeutic communication aligned with the defense.</div>
+      <div class="hl hl-amber"><div class="hl-title">Type 4: Subtle Overlap</div>Two plausible answers. Success requires knowing the one distinguishing feature — the clue that tilts the answer.</div>
+      <div class="hl hl-green"><div class="hl-title">Type 5: Incorrect Teaching</div>"Which statement shows understanding was NOT achieved?" — Know what each mechanism IS and IS NOT.</div>
+      <div class="hl hl-teal"><div class="hl-title">Type 6: Safety Priority</div>"Which client requires most immediate attention?" — Denial blocking safety-critical treatment always takes top priority.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ S3: LIBRARY ═══════════════════ -->
+<div id="s3" class="section">
+  <div class="sec-title">📚 Defense Mechanisms Library</div>
+  <div class="sec-sub">Click any card to open full details — definition, emotional logic, classic and NCLEX examples, and what it's most confused with.</div>
+  <div class="filter-row">
+    <button class="filter-btn f-all active" onclick="filterLib('all',this)">All Mechanisms</button>
+    <button class="filter-btn f-primitive" onclick="filterLib('primitive',this)">🔴 Primitive</button>
+    <button class="filter-btn f-neurotic" onclick="filterLib('neurotic',this)">🟡 Neurotic</button>
+    <button class="filter-btn f-mature" onclick="filterLib('mature',this)">🟢 Mature</button>
+  </div>
+  <div class="dm-grid" id="dmGrid"></div>
+</div>
+
+<!-- ═══════════════════ S4: COMPARE ═══════════════════ -->
+<div id="s4" class="section">
+  <div class="sec-title">⚖️ Compare Similar Mechanisms</div>
+  <div class="sec-sub">The hardest NCLEX questions live in the overlap. Use these side-by-side comparisons with decision questions to master the key distinctions.</div>
+  <div class="cmp-filter-row" id="cmpFilterRow"></div>
+  <div id="compareContent"></div>
+</div>
+
+<!-- ═══════════════════ S5: SPOT THE CLUE ═══════════════════ -->
+<div id="s5" class="section">
+  <div class="sec-title">🔍 Spot the Clue</div>
+  <div class="sec-sub">Read the scenario. Identify the key clue. Pick the defense mechanism. Learn exactly why the others are wrong.</div>
+  <div class="level-row">
+    <button class="lvl-btn active" onclick="setLevel('beginner',this)">🌱 Beginner</button>
+    <button class="lvl-btn" onclick="setLevel('intermediate',this)">📘 Intermediate</button>
+    <button class="lvl-btn" onclick="setLevel('advanced',this)">🔥 Advanced</button>
+    <button class="lvl-btn" onclick="setLevel('overlap',this)">🧩 Tricky Overlap</button>
+  </div>
+  <div id="clueContent"></div>
+</div>
+
+</div><!-- /main -->
+
+<!-- ═══════════════════ DM DETAIL MODAL ═══════════════════ -->
+<div class="modal-overlay" id="dmModal" onclick="if(event.target===this)closeDMModal()">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-row">
+        <div class="modal-icon" id="mIcon"></div>
+        <div>
+          <div class="modal-name" id="mName"></div>
+          <div class="pill-row" id="mPills"></div>
+        </div>
+        <button class="modal-close" onclick="closeDMModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="m-tab active" onclick="switchMTab('mt-overview',this)">Overview</button>
+        <button class="m-tab" onclick="switchMTab('mt-examples',this)">Examples</button>
+        <button class="m-tab" onclick="switchMTab('mt-nclex',this)">NCLEX Focus</button>
+        <button class="m-tab" onclick="switchMTab('mt-confused',this)">Confusion Points</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="mt-overview" class="m-panel active"></div>
+      <div id="mt-examples" class="m-panel"></div>
+      <div id="mt-nclex" class="m-panel"></div>
+      <div id="mt-confused" class="m-panel"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ DECISION TOOL MODAL ═══════════════════ -->
+<div class="dmt-overlay" id="dmtOverlay">
+  <div class="dmt-box">
+    <button class="dmt-close" onclick="closeDMT()">✕</button>
+    <div class="dmt-title">🎯 Defense Mechanism Decision Tool</div>
+    <div class="dmt-intro">Answer yes/no questions about what you observe. The tool narrows down the most likely defense mechanism step by step.</div>
+    <div class="dmt-steps" id="dmtStepDots"></div>
+    <div id="dmtBody"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const DM_DATA = [
+  {id:'denial',name:'Denial',emoji:'🚫',category:'primitive',
+   plain:'Refusing to accept that something painful or threatening is real.',
+   protecting:'A reality too painful or frightening to face.',
+   def:'An unconscious refusal to acknowledge an anxiety-provoking aspect of reality. The person acts as though the threatening reality does not exist.',
+   hallmark:'"That can\'t be right" / Ignores clear facts / Questions the diagnosis outright',
+   emotionalLogic:'If I don\'t believe it\'s real, I don\'t have to feel the fear or grief it brings.',
+   classicEx:'A patient told they have cancer says, "The lab must have made a mistake. I feel perfectly fine."',
+   subtleEx:'A parent whose teenager is clearly struggling with addiction continues to make excuses: "He\'s just going through a phase."',
+   nclexEx:'A newly diagnosed diabetic refuses to learn glucose monitoring, saying, "I don\'t think I really have diabetes."',
+   confusedWith:'Minimization (acknowledges it exists but shrinks it), Suppression (consciously chooses not to think about it), Rationalization (explains it away with logic).',
+   whyMixed:'Minimization acknowledges the problem exists — denial doesn\'t. Suppression is conscious. Rationalization keeps the reality but gives it an excuse.',
+   remember:'DENIAL = DELETE. The person presses delete on reality itself.',
+   nclexPattern:'Look for complete refusal to believe — no acknowledgment at all. "It\'s not that serious" = minimization, not denial.',
+   tags:['High-Yield','NCLEX Classic','Primitive']},
+
+  {id:'repression',name:'Repression',emoji:'🔒',category:'neurotic',
+   plain:'Unconsciously pushing painful memories or feelings out of awareness.',
+   protecting:'Painful memories, traumatic experiences, or unacceptable impulses.',
+   def:'An unconscious mechanism that keeps intolerable thoughts, memories, feelings, or wishes from entering conscious awareness. The person genuinely has no memory of the repressed content.',
+   hallmark:'Cannot remember a traumatic event despite it being factually confirmed',
+   emotionalLogic:'What I can\'t remember can\'t hurt me — the mind buries what it cannot bear.',
+   classicEx:'A combat veteran has no memory of witnessing a comrade\'s death, though others clearly recall the event.',
+   subtleEx:'A person cannot remember anything about a childhood trauma, even when gently prompted.',
+   nclexEx:'A patient who survived a serious accident cannot recall any details of the crash, even though witnesses confirm they were conscious.',
+   confusedWith:'Suppression (conscious, deliberate postponement), Dissociation (break in self/identity/reality — broader than memory alone).',
+   whyMixed:'Suppression is CONSCIOUS — the person chooses to set it aside. Repression is UNCONSCIOUS — the person doesn\'t know the material is buried.',
+   remember:'Re-PRESS = pressed DOWN into the unconscious. You can\'t find it because the mind locked it away without telling you.',
+   nclexPattern:'Key clue: person is UNAWARE they are not remembering. "I don\'t recall anything" with confirmation the event occurred = Repression.',
+   tags:['High-Yield','Commonly Confused']},
+
+  {id:'suppression',name:'Suppression',emoji:'🤐',category:'neurotic',
+   plain:'Consciously choosing to push a thought or feeling aside to deal with it later.',
+   protecting:'Current functioning from being overwhelmed.',
+   def:'A CONSCIOUS, voluntary decision to postpone attention to an uncomfortable thought or feeling. Unlike repression, the person is aware they are choosing to set it aside.',
+   hallmark:'"I\'ll deal with that later" / "I\'m choosing not to think about this right now"',
+   emotionalLogic:'I know this is here, but if I focus on it now, it will interfere with what I need to do.',
+   classicEx:'A nurse thinks: "I\'m going to set aside my worry about my sick parent right now and focus on my patients. I\'ll call tonight."',
+   subtleEx:'A student on exam day consciously decides not to think about an argument until after the test.',
+   nclexEx:'A patient awaiting biopsy results says, "I\'ve decided not to worry until the results come back. There\'s nothing I can do now anyway."',
+   confusedWith:'Repression (unconscious, not a choice), Denial (rejects reality rather than postponing engagement with it).',
+   whyMixed:'Repression is UNCONSCIOUS — the person has no awareness. Suppression is CONSCIOUS — the person knows they\'re postponing it.',
+   remember:'Suppression = Someone Purposefully Pressing PAUSE. It\'s deliberate.',
+   nclexPattern:'Watch for phrases like "I\'ll think about it later," "I\'m choosing not to dwell on it," or "I\'ll handle that after." These signal conscious choice.',
+   tags:['Key Distinction','Commonly Confused']},
+
+  {id:'projection',name:'Projection',emoji:'📽️',category:'neurotic',
+   plain:'Attributing your own unacceptable thoughts or feelings to someone else.',
+   protecting:'The ego from owning feelings that violate the person\'s self-image (anger, jealousy, forbidden desire).',
+   def:'Unconsciously taking an internal feeling or impulse that is unacceptable and attributing it to another person. The feeling is real — the attribution of WHERE it comes from is wrong.',
+   hallmark:'"You\'re angry at me" (when the speaker is actually the angry one)',
+   emotionalLogic:'I can\'t admit I feel this way — so I\'ll experience it as coming from someone else.',
+   classicEx:'A man who feels attracted to his friend\'s partner accuses: "He\'s always flirting with my girlfriend. He has no respect."',
+   subtleEx:'A nurse frustrated with a demanding patient thinks the patient "doesn\'t like nurses and is trying to make things difficult."',
+   nclexEx:'"I know the other nurses talk about me behind my back." (The client harbors hostile thoughts about the staff.)',
+   confusedWith:'Displacement (redirects the feeling to different target but still OWNS it), Reaction Formation (expresses opposite of real feeling).',
+   whyMixed:'Displacement: person STILL owns the feeling, just at wrong target. Projection: person no longer experiences it as their own — it belongs to someone else.',
+   remember:'PRojection = Projecting a movie. You put YOUR feeling onto someone else\'s screen.',
+   nclexPattern:'Person accusing someone of an emotion the speaker is most likely experiencing. The accusation exceeds what the other person\'s behavior explains.',
+   tags:['High-Yield','Commonly Confused','NCLEX Classic']},
+
+  {id:'displacement',name:'Displacement',emoji:'🎯',category:'neurotic',
+   plain:'Redirecting feelings from the real target to a safer or more available one.',
+   protecting:'The relationship from the expression of the feeling toward the real source.',
+   def:'Unconsciously transferring an emotional response from its original (threatening) object to a substitute target that feels safer or more accessible.',
+   hallmark:'Taking feelings from one situation out on someone/something unrelated',
+   emotionalLogic:'I can\'t express this feeling toward the person/situation that triggered it — so I\'ll redirect it somewhere safer.',
+   classicEx:'A worker berated by her boss comes home and yells at her dog for being underfoot.',
+   subtleEx:'A patient angry about a diagnosis becomes very critical of the nursing staff over minor issues.',
+   nclexEx:'A patient whose surgery was canceled tells his wife on the phone: "You never support me!" when she gently suggests he relax.',
+   confusedWith:'Projection (assigns feeling to someone else as THEIR feeling), Sublimation (redirects into constructive activity, not just a different target).',
+   whyMixed:'Projection: the feeling is attributed to the OTHER person as their own. Displacement: person STILL owns the feeling — just takes it out on the wrong target.',
+   remember:'Displacement = Delivered to the Wrong Address. Same package (feeling), wrong recipient.',
+   nclexPattern:'Person is upset about X but expressing it toward Y. The reaction to Y is disproportionate. Look for the hidden original stressor.',
+   tags:['High-Yield','Commonly Confused']},
+
+  {id:'regression',name:'Regression',emoji:'🍼',category:'primitive',
+   plain:'Reverting to behaviors typical of an earlier developmental stage under stress.',
+   protecting:'The ego from overwhelming demands of the current stressful situation.',
+   def:'Under stress, returning to behaviors characteristic of an earlier developmental period. Usually temporary and triggered by anxiety that exceeds current coping capacity.',
+   hallmark:'Adult behaves like a child when stressed: thumb-sucking, crying, demanding constant care',
+   emotionalLogic:'When I was little, someone else took care of everything. If I act like that again, someone might protect me.',
+   classicEx:'A 7-year-old who had been toilet-trained starts bedwetting again after a new sibling arrives.',
+   subtleEx:'A grown adult with a terminal diagnosis begins sucking their thumb and wanting their parent at the bedside constantly.',
+   nclexEx:'A 35-year-old hospitalized for the first time becomes extremely clingy, refuses all decisions, and demands a nurse be present constantly.',
+   confusedWith:'Dependency (long-standing pattern, not stress-triggered), Denial (rejects reality rather than retreating from it).',
+   whyMixed:'Dependency is longstanding. Regression is NEW, triggered by specific stress, and represents a retreat from a previously higher level of functioning.',
+   remember:'ReGRESSion = Going backwards (regress). Stress = rewind the developmental tape.',
+   nclexPattern:'"Completely unlike him" or "never did this before" = regression. It\'s always new and stress-triggered.',
+   tags:['High-Yield','NCLEX Classic','Primitive']},
+
+  {id:'rationalization',name:'Rationalization',emoji:'🧮',category:'neurotic',
+   plain:'Creating a logical-sounding reason to justify a decision or behavior whose real motivation is unacceptable.',
+   protecting:'Self-esteem and self-image from acknowledging the true, less acceptable reason.',
+   def:'Unconsciously generating rational-sounding explanations that justify or excuse behaviors or decisions whose true motivation would be threatening to the person\'s self-concept.',
+   hallmark:'Plausible-sounding excuse that doesn\'t fully hold up to scrutiny',
+   emotionalLogic:'My real reason is unacceptable, so I\'ll convince myself of a different, better-sounding reason.',
+   classicEx:'"I failed the test because the teacher writes unfair questions." (Not because I didn\'t study enough.)',
+   subtleEx:'A person who cheated says, "The relationship was already emotionally over — I was just ahead of where we were."',
+   nclexEx:'A patient who misses dialysis says, "Missing one session isn\'t a big deal. The machine makes me feel worse anyway."',
+   confusedWith:'Intellectualization (uses analysis for emotional distance — not making excuses for behavior), Denial (rejects reality rather than explaining it away).',
+   whyMixed:'Intellectualization creates emotional distance through analysis. Rationalization justifies a SPECIFIC BEHAVIOR with a logical excuse.',
+   remember:'RATionalization = making things sound RATionally acceptable. Like a defense attorney making excuses after the fact.',
+   nclexPattern:'Person has done something and provides a reasonable-sounding explanation that shifts responsibility or justifies the outcome.',
+   tags:['High-Yield','Commonly Confused','NCLEX Classic']},
+
+  {id:'reactionformation',name:'Reaction Formation',emoji:'🔁',category:'neurotic',
+   plain:'Expressing the exact opposite of what you actually feel.',
+   protecting:'The ego from feelings that seem shameful, dangerous, or unacceptable.',
+   def:'Unconsciously expressing an attitude or behavior that is the polar opposite of the actual underlying feeling. The original feeling is replaced by an exaggerated opposite.',
+   hallmark:'Excessively positive expression toward someone/something about which negative feeling exists — especially when too intense',
+   emotionalLogic:'My real feeling is unacceptable, so I\'ll feel and express the opposite so strongly that neither I nor anyone else will see what\'s really there.',
+   classicEx:'A mother who feels resentment toward her child becomes excessively doting and overprotective.',
+   subtleEx:'A man with hostile feelings toward a colleague becomes extremely warm, constantly praising them.',
+   nclexEx:'A client furious about hospitalization tells everyone, "I love this hospital! The staff are wonderful!"',
+   confusedWith:'Projection (attributes own feeling to someone else), Suppression (consciously sets feeling aside temporarily).',
+   whyMixed:'Projection makes the OTHER PERSON have the feeling. Reaction Formation keeps the feeling internal but expresses its OPPOSITE. Suppression sets it aside — not inverts it.',
+   remember:'Reaction Formation = REversed Feeling. Like flipping a coin — heads becomes tails.',
+   nclexPattern:'Watch for behavior/emotions that seem DISPROPORTIONATELY positive given the circumstances. "Over-the-top" warmth in a negative context = clue.',
+   tags:['High-Yield','Commonly Confused']},
+
+  {id:'sublimation',name:'Sublimation',emoji:'🎨',category:'mature',
+   plain:'Channeling unacceptable impulses into socially acceptable, constructive activities.',
+   protecting:'The ego from the consequences of acting on unacceptable impulses.',
+   def:'Redirecting socially unacceptable impulses or emotions into behaviors that are constructive, creative, or socially valued. The energy of the original impulse is used — but transformed into something acceptable.',
+   hallmark:'Strong impulse + redirected into art, work, sport, or other productive activity',
+   emotionalLogic:'I can\'t act on this impulse directly, but I can use its energy to create something valuable instead.',
+   classicEx:'A person with strong aggressive impulses becomes a competitive boxer, channeling aggression constructively.',
+   subtleEx:'A nurse dealing with unresolved grief channels that energy into writing support guides for bereaved families.',
+   nclexEx:'A client with anger management issues pounds clay in pottery class whenever frustrated, instead of striking people.',
+   confusedWith:'Displacement (redirects to a different possibly harmful target, not a constructive one), Altruism (channels pain/grief into service, not unacceptable impulse).',
+   whyMixed:'Displacement redirects to DIFFERENT TARGET (possibly harmful). Sublimation redirects to CONSTRUCTIVE SOCIALLY VALUED OUTLET. That one distinction is everything.',
+   remember:'SUBLIMation = The feeling is SUBLIMated into something SUBLIME (elevated, admirable, valued).',
+   nclexPattern:'"Most adaptive" questions almost always have sublimation as the correct answer when present. Emotional energy → creative, productive, valued activity.',
+   tags:['High-Yield','Mature Defense','Most Adaptive']},
+
+  {id:'conversion',name:'Conversion',emoji:'🦯',category:'neurotic',
+   plain:'Emotional conflict is converted into a physical (neurological) symptom.',
+   protecting:'The ego from an emotionally intolerable conflict that cannot be consciously faced.',
+   def:'An unconscious mechanism in which psychological conflict is expressed through physical neurological symptoms (paralysis, blindness, loss of speech, tremors) without organic cause. The symptom often symbolically represents the underlying conflict.',
+   hallmark:'Specific neurological symptom + no organic cause + identifiable emotional stressor that triggered it',
+   emotionalLogic:'The conflict is too dangerous to face directly — my body will speak the language my mind cannot.',
+   classicEx:'A soldier about to be sent into combat develops paralysis of his dominant hand. Medical workup is completely negative.',
+   subtleEx:'A woman who witnessed a traumatic event loses her vision in both eyes. Normal ophthalmologic exam.',
+   nclexEx:'A patient develops sudden inability to speak the day before testifying in a difficult legal case. Neurological exam is normal.',
+   confusedWith:'Somatization (multiple diffuse symptoms over long period — no single trigger), Malingering (CONSCIOUS, deliberate faking — conversion is UNCONSCIOUS).',
+   whyMixed:'Conversion is DRAMATIC, SPECIFIC (one neurological symptom), and TRIGGERED by an identifiable stressor. Somatization is CHRONIC and DIFFUSE. Malingering is conscious deception.',
+   remember:'ConVERSION = Conflict conVERTED into a physical symptom. Conflict → Body.',
+   nclexPattern:'Specific neurological symptom + recent identifiable emotional stressor + negative workup = Conversion.',
+   tags:['High-Yield','Physical Symptoms','NCLEX Classic']},
+
+  {id:'dissociation',name:'Dissociation',emoji:'🌫️',category:'neurotic',
+   plain:'Temporarily separating from thoughts, feelings, identity, or surroundings when overwhelmed.',
+   protecting:'The self from overwhelming trauma or emotional pain.',
+   def:'A disruption in the normally integrated functions of consciousness, memory, identity, or perception. The person detaches from thoughts, feelings, or sense of reality as psychological escape.',
+   hallmark:'Feeling detached from self or surroundings / "watching from outside" / memory gaps involving sense of self',
+   emotionalLogic:'This experience is too overwhelming — my mind will create distance between me and it so I can survive.',
+   classicEx:'A trauma survivor describes watching their assault from above, feeling completely detached — "like watching a movie."',
+   subtleEx:'A person who experienced childhood abuse has entire years that are essentially blank — not just one memory.',
+   nclexEx:'A patient who survived an accident says, "I knew it was happening but I wasn\'t really there — I was watching from the ceiling."',
+   confusedWith:'Repression (buries SPECIFIC content — identity remains intact), Denial (refuses external reality, not internal experience of self).',
+   whyMixed:'Repression buries specific content into the unconscious. Dissociation creates a break in consciousness or identity — broader and more pervasive.',
+   remember:'DiSSOCiation = the Self Separates. The person Detaches from their own experience.',
+   nclexPattern:'Watch for "not real," watching from outside, time gaps, identity disruption — especially in trauma survivors.',
+   tags:['Trauma-Related','Psychiatric']},
+
+  {id:'compensation',name:'Compensation',emoji:'🏆',category:'neurotic',
+   plain:'Excelling in one area to make up for a real or perceived weakness in another.',
+   protecting:'Self-esteem from the pain of perceived inadequacy or failure.',
+   def:'Unconsciously emphasizing a strong quality or achievement to offset or mask a real or imagined deficiency in another area.',
+   hallmark:'Exceptional achievement in one domain that seems proportionately intense given a known weakness elsewhere',
+   emotionalLogic:'I may lack/fail here — but I excel so completely over there that the deficit becomes irrelevant.',
+   classicEx:'Napoleon (reportedly short in stature) was known for extraordinary military ambition — a classic historical compensation example.',
+   subtleEx:'A student who struggles in math immerses herself in writing, becoming an award-winning author who avoids any math conversation.',
+   nclexEx:'A patient with poor reading skills becomes exceptionally skilled at memorizing verbal instructions, never needing written material.',
+   confusedWith:'Sublimation (redirects an IMPULSE into constructive activity — compensation overcomes a WEAKNESS), Identification (adopts another\'s traits vs. amplifying own strengths).',
+   whyMixed:'Sublimation requires an UNACCEPTABLE IMPULSE being redirected. Compensation replaces a WEAKNESS by excelling in a DIFFERENT area.',
+   remember:'COMPENSation = A payment made to cover a loss. Excelling elsewhere to compensate for the deficit.',
+   nclexPattern:'Person with an identified weakness + notable exceptional achievement in a different area = Compensation.',
+   tags:['Neurotic','Self-Esteem']},
+
+  {id:'undoing',name:'Undoing',emoji:'↩️',category:'neurotic',
+   plain:'Performing an action to symbolically cancel out an unacceptable thought or action.',
+   protecting:'The ego from guilt over unacceptable impulses or behaviors.',
+   def:'An unconscious attempt to negate the psychological effects of an unacceptable thought or action through a ritualistic or corrective behavior. The "undoing" behavior may have no logical connection to what is being countered.',
+   hallmark:'Ritualistic gesture or behavior that seems excessive relative to what triggered it',
+   emotionalLogic:'I had that terrible thought — if I do this, I can erase it as if it never happened.',
+   classicEx:'A person who has harsh thoughts about their parent immediately calls to tell them how wonderful they are — the call "undoes" the thought.',
+   subtleEx:'A driver who cuts someone off then deliberately lets three cars merge — ritualistically "balancing" the offense.',
+   nclexEx:'A client who expressed anger at a nurse brings flowers the next day and is excessively apologetic, far beyond what the situation warrants.',
+   confusedWith:'Reaction Formation (a continuous personality pattern of expressing the opposite), Overcompensation.',
+   whyMixed:'Reaction Formation is CONTINUOUS — an ongoing behavioral/emotional pattern. Undoing is EPISODIC and SPECIFIC — one event, one ritualistic response.',
+   remember:'UNDOing = pressing Ctrl+Z. Trying to reverse a thought or action that caused guilt.',
+   nclexPattern:'Event-specific corrective action following an unacceptable thought/behavior, seeming excessive or ritualistic relative to the original.',
+   tags:['OCD-Related','Neurotic']},
+
+  {id:'intellectualization',name:'Intellectualization',emoji:'🔭',category:'neurotic',
+   plain:'Using abstract, analytical thinking to create emotional distance from distress.',
+   protecting:'The ego from the full emotional impact of a painful or threatening situation.',
+   def:'Unconsciously avoiding the emotional aspects of an anxiety-provoking situation by focusing on intellectual analysis, facts, data, or theoretical concepts. The thinking is genuine — but serves to bypass feeling.',
+   hallmark:'Clinical, detached, analytical language about something deeply personal — no emotional connection visible',
+   emotionalLogic:'If I stay in my head, I won\'t have to feel this in my heart.',
+   classicEx:'A man diagnosed with terminal illness launches into a detailed review of the disease\'s epidemiology and treatment trials — no visible emotional response.',
+   subtleEx:'A nurse who lost a patient immediately reviews the clinical management decisions, framing the loss as "a learning case."',
+   nclexEx:'After her divorce, a client calmly explains psychological research on divorce outcomes and co-parenting models — showing no distress.',
+   confusedWith:'Rationalization (making excuses for OWN behavior — not about creating emotional distance), Suppression (consciously sets aside emotion).',
+   whyMixed:'Rationalization justifies BEHAVIOR. Intellectualization analyzes a SITUATION to avoid FEELING it. Very different purposes.',
+   remember:'INTELLectualization = staying in the INTELLECT to avoid the EMOTION. "Information instead of feeling."',
+   nclexPattern:'Person discusses a deeply personal, emotional topic in clinical, detached, academic language with no emotional expression.',
+   tags:['Commonly Confused','Intellectual Defense']},
+
+  {id:'identification',name:'Identification',emoji:'🪞',category:'neurotic',
+   plain:'Unconsciously adopting the traits or attitudes of someone admired or feared.',
+   protecting:'Self-esteem or anxiety around powerful, threatening, or admired figures.',
+   def:'Unconsciously modeling oneself after another person by incorporating their qualities, values, behaviors, or identity — motivated by admiration or fear.',
+   hallmark:'Person begins talking, dressing, thinking, or behaving in ways that mirror a specific significant other',
+   emotionalLogic:'If I become like them, I will share their power, worth, safety, or completeness.',
+   classicEx:'A nursing student idolizes a respected professor and begins using her vocabulary, posture, and teaching style.',
+   subtleEx:'A patient who has been abused begins speaking positively about their abuser, adopting their worldview.',
+   nclexEx:'A teenager who lost her mother to cancer decides to become an oncology nurse, using her mother\'s phrases and modeling her compassionate style.',
+   confusedWith:'Introjection (more primitive — swallows whole without integration), Imitation (conscious mimicry vs. unconscious incorporation).',
+   whyMixed:'Imitation is conscious. Identification is UNCONSCIOUS and deeply integrated — values and identity, not just surface behaviors.',
+   remember:'IDENTification = creating a new IDENTITY by borrowing from someone meaningful.',
+   nclexPattern:'Person shows clear behavioral/attitudinal resemblance to a specific, emotionally significant person — especially in context of loss, admiration, or fear.',
+   tags:['Neurotic','Identity']},
+
+  {id:'splitting',name:'Splitting',emoji:'⚡',category:'primitive',
+   plain:'Seeing people or situations as entirely good or entirely bad — no middle ground.',
+   protecting:'The ego from the anxiety of ambivalence — holding contradictory feelings about the same person.',
+   def:'A primitive defense mechanism in which the person cannot integrate both positive and negative aspects of the same person — perceiving them as either entirely idealized or entirely demonized, with these views shifting suddenly.',
+   hallmark:'"Best nurse I\'ve ever had" → next day "incompetent and doesn\'t care about anyone"',
+   emotionalLogic:'A world of total goodness or total badness is more manageable than one where people are complicated.',
+   classicEx:'A patient tells one nurse she is "the only competent person on the floor" and tells another that all nurses "hate her."',
+   subtleEx:'A person hurt by a romantic partner concludes they are entirely evil with no redeeming qualities, rewriting the entire history.',
+   nclexEx:'A BPD patient who called the charge nurse "a saint" yesterday accuses her today of deliberately giving wrong medications.',
+   confusedWith:'Normal moodiness (gradual mood shifts vs. sudden polar reversals in perception of specific people).',
+   whyMixed:'Normal moodiness involves gradual shifts in the person\'s own mood. Splitting involves a complete reversal in how a SPECIFIC PERSON is perceived.',
+   remember:'SPLITTING = Split in two — all good OR all bad. Light switch, never a dimmer.',
+   nclexPattern:'Alternating extreme positive and negative views of the SAME person. Nursing priority: consistent team communication and limit-setting.',
+   tags:['BPD Classic','Primitive','Psychiatric']},
+
+  {id:'minimization',name:'Minimization',emoji:'📉',category:'neurotic',
+   plain:'Acknowledging a problem exists but significantly downplaying its seriousness.',
+   protecting:'The ego from the full anxiety of recognizing the true magnitude of a threat.',
+   def:'Consciously or unconsciously acknowledging a threatening reality but reducing its perceived significance, urgency, or severity.',
+   hallmark:'"It\'s not a big deal" / "It\'s fine, lots of people deal with this" / "I just need to cut back a little"',
+   emotionalLogic:'Acknowledging it fully would require me to feel or act in ways I\'m not ready for — so I\'ll admit it exists but keep it small.',
+   classicEx:'A person who had a heart attack says, "I just had a little heart thing. Lots of people have them. I\'m fine."',
+   subtleEx:'A patient with significantly elevated BP says, "My number was a bit high. Everyone\'s blood pressure runs slightly high sometimes."',
+   nclexEx:'A newly diagnosed Type 1 diabetic says, "It\'s a minor inconvenience. I\'ll just cut back on sweets a bit."',
+   confusedWith:'Denial (complete rejection vs. partial acknowledgment), Rationalization (explains behavior away vs. shrinks the problem\'s importance).',
+   whyMixed:'Denial = zero acknowledgment. Minimization = acknowledges it EXISTS but makes it seem tiny. If they said it exists → not denial.',
+   remember:'MINIMIZation = Making it MINImal. "Yes it\'s there, but it\'s tiny."',
+   nclexPattern:'Patient acknowledges the condition exists but consistently describes it as far less serious than clinical evidence indicates.',
+   tags:['Neurotic','Commonly Confused']},
+
+  {id:'humor',name:'Humor',emoji:'😄',category:'mature',
+   plain:'Using laughter to acknowledge and cope with something difficult without being overwhelmed.',
+   protecting:'The self from being overwhelmed by distress while still acknowledging truth.',
+   def:'A mature defense mechanism in which difficult or painful aspects of life are acknowledged through humor. Unlike denial, humor recognizes the problem — it just provides emotional distance and relief.',
+   hallmark:'Witty, self-aware humor about a difficult situation — while remaining engaged with reality',
+   emotionalLogic:'I can acknowledge this painful truth while finding a way to tolerate it that doesn\'t destroy me.',
+   classicEx:'A terminally ill patient makes jokes about his prognosis while completing advance directives and having meaningful conversations with family.',
+   subtleEx:'A nurse who worked through a very difficult shift laughs with colleagues about the day\'s challenges — processing stress through shared laughter.',
+   nclexEx:'A cancer patient jokes, "I\'m getting used to being poked — I should be a pincushion for Halloween," while fully compliant with chemotherapy.',
+   confusedWith:'Denial (avoids reality vs. humor acknowledges it), Reaction Formation (expresses opposite of real feeling vs. humor faces feeling with lightness).',
+   whyMixed:'KEY: Humor that coexists with full engagement with reality = mature and adaptive. Humor that replaces engagement = possible denial. Ask: Is the person also participating in treatment?',
+   remember:'HUMOR = Handling Uncomfortable Moments Obviously Receptively. Face it — and laugh anyway.',
+   nclexPattern:'"Most adaptive" questions: Humor + COMPLIANCE with treatment = healthy coping. Humor + avoidance of treatment = concern.',
+   tags:['Mature Defense','Most Adaptive','Healthy Coping']},
+
+  {id:'altruism',name:'Altruism',emoji:'🤝',category:'mature',
+   plain:'Coping with personal pain by helping others — and finding genuine satisfaction in it.',
+   protecting:'The self from distress by redirecting attention outward to the needs of others.',
+   def:'A mature defense in which the person copes with internal distress by dedicating themselves to the service of others. The helping is genuine and satisfying — not merely avoidance.',
+   hallmark:'Person facing significant difficulty channels that experience into meaningful service to others in similar situations',
+   emotionalLogic:'My own pain has meaning if I use it to ease the pain of others.',
+   classicEx:'A woman who lost her son to a drunk driver founds MADD — channeling grief into advocacy.',
+   subtleEx:'A patient recovering from addiction becomes a peer support counselor, finding deep purpose in helping others through the same struggle.',
+   nclexEx:'A nurse who lost a patient to sepsis creates sepsis education workshops for hospital staff.',
+   confusedWith:'Sublimation (channels an IMPULSE, not grief/pain), Reaction Formation (expresses opposite of real feeling vs. genuine helping).',
+   whyMixed:'Sublimation channels UNACCEPTABLE IMPULSES. Altruism channels PAIN OR GRIEF into service. Different driver, same constructive outcome.',
+   remember:'ALTRUISM = Addressing Life\'s Traumas by Reaching Up In Service to others — and finding Meaning.',
+   nclexPattern:'"Most adaptive" questions: Person who experienced a loss or challenge and turns it into meaningful service = altruism.',
+   tags:['Mature Defense','Most Adaptive','Healthy Coping']},
+
+  {id:'passiveaggression',name:'Passive Aggression',emoji:'🙄',category:'neurotic',
+   plain:'Expressing hostility indirectly through passive behavior rather than direct confrontation.',
+   protecting:'The relationship and self-image from the consequences of expressing anger directly.',
+   def:'Expressing hostile or aggressive feelings indirectly through behavior that appears passive — procrastination, forgetfulness, sulking, apparent compliance without actual follow-through.',
+   hallmark:'Person agrees but doesn\'t follow through / appears compliant while behavior undermines outcomes',
+   emotionalLogic:'I can\'t safely express my anger directly — so I\'ll do it in ways that look innocent.',
+   classicEx:'"Sure, I\'ll have that done by Friday." (No intention of completing it — "forgets" at the deadline.)',
+   subtleEx:'A nurse angry about an assignment consistently takes longer than necessary on tasks, making the team wait.',
+   nclexEx:'A patient who disagrees with the treatment plan says "whatever you think is best" but consistently "forgets" to take medications.',
+   confusedWith:'Displacement (redirects hostility openly to different target vs. covert sabotage through passivity).',
+   whyMixed:'Displacement directs the feeling to a different target but does so openly. Passive Aggression keeps hostility invisible through indirect means.',
+   remember:'Passive Aggression = Punching in slow motion and calling it an accident. Quiet sabotage.',
+   tags:['Behavioral','Neurotic']}
+];
+
+// ──────────────────────────────────────────
+// COMPARISON DATA
+// ──────────────────────────────────────────
+const COMPARE_DATA = [
+  {
+    id:'rep-sup', label:'Repression vs Suppression',
+    a:{name:'Repression',emoji:'🔒',color:'var(--blue)',
+      items:['UNCONSCIOUS — person has NO awareness','Cannot be retrieved on demand','Happens automatically without choice','Person denies the memory even exists','Cannot recall traumatic events with any effort','Example: veteran with no memory of confirmed event']},
+    b:{name:'Suppression',emoji:'🤐',color:'var(--green)',
+      items:['CONSCIOUS — person is fully aware they\'re doing it','Person KNOWS the thought and chooses to set it aside','A deliberate, intentional cognitive strategy','Appropriate and adaptive in many contexts','Memory fully accessible when revisited','Example: "I\'ll deal with this after work"']},
+    shared:'Both involve not focusing on something distressing.',
+    question:'Does the person KNOW they\'re not thinking about it? YES → Suppression. NO → Repression.',
+    trap:'Students assume any "forgetting" = repression. But if the person consciously decides to put it aside, it\'s suppression.'
+  },
+  {
+    id:'proj-disp', label:'Projection vs Displacement',
+    a:{name:'Projection',emoji:'📽️',color:'var(--coral)',
+      items:['Feeling is ATTRIBUTED to another person','Person no longer experiences it as their own','"You are angry" (when speaker is the angry one)','The feeling belongs to the OTHER person in speaker\'s perception','Internal feeling becomes external perception']},
+    b:{name:'Displacement',emoji:'🎯',color:'var(--amber)',
+      items:['Feeling is REDIRECTED to a different target','Person STILL feels the feeling — just at wrong target','"I\'m angry but I\'ll take it out on my dog"','The original feeling remains the person\'s own','Internal feeling redirected externally to safer target']},
+    shared:'Both involve redirecting emotional experience to something outside the self.',
+    question:'Does the person still OWN the feeling? YES → Displacement. NO (assigned to someone else) → Projection.',
+    trap:'Both can look like "blaming others." Projection: the OTHER person FEELS it. Displacement: the person still feels it, wrong target.'
+  },
+  {
+    id:'rat-int', label:'Rationalization vs Intellectualization',
+    a:{name:'Rationalization',emoji:'🧮',color:'var(--purple)',
+      items:['Making excuses for one\'s OWN behavior','Logic used to JUSTIFY a decision or action','Focus: explaining what the PERSON DID','The reasoning sounds plausible but is self-serving','Protects self-esteem after a behavior','Example: "I failed because the test was unfair"']},
+    b:{name:'Intellectualization',emoji:'🔭',color:'var(--blue)',
+      items:['No behavior being justified','Logic used to CREATE EMOTIONAL DISTANCE','Focus: analyzing something that HAPPENED','Clinical detachment from personal emotional content','Protects from FEELING, not from judgment','Example: Patient researches cancer stats vs. grieving']},
+    shared:'Both use cognitive/rational thinking to manage emotional discomfort.',
+    question:'Is someone making excuses for something THEY DID? YES → Rationalization. Is someone analyzing a SITUATION without feeling it? YES → Intellectualization.',
+    trap:'Both "use logic." Key: rationalization is about JUSTIFYING YOURSELF. Intellectualization is about AVOIDING EMOTION about a situation.'
+  },
+  {
+    id:'deny-min', label:'Denial vs Minimization',
+    a:{name:'Denial',emoji:'🚫',color:'var(--coral)',
+      items:['COMPLETE rejection of reality','No acknowledgment of the problem whatsoever','"I don\'t have cancer — the lab is wrong"','Reality is entirely blocked from awareness','100% rejection — thing does not exist for this person','More primitive / more severe']},
+    b:{name:'Minimization',emoji:'📉',color:'var(--amber)',
+      items:['PARTIAL acknowledgment — but dramatically downplays','Reality IS acknowledged at some level','"I have a tiny health thing — nothing serious"','Reality enters awareness but is reduced in size','10% acknowledgment, 90% downplay','More neurotic / less severe than denial']},
+    shared:'Both reduce the perceived threat of a reality.',
+    question:'Does the person admit the thing EXISTS at all? NO → Denial. YES (but says it\'s not serious) → Minimization.',
+    trap:'Students pick denial when the person says "it\'s not a big deal." But if they said it EXISTS, that\'s minimization, not denial.'
+  },
+  {
+    id:'sub-disp', label:'Sublimation vs Displacement',
+    a:{name:'Sublimation',emoji:'🎨',color:'var(--green)',
+      items:['Impulse redirected to CONSTRUCTIVE outlet','Socially acceptable and valued activity','Society benefits from the redirection','Mature defense mechanism','Example: Aggression → competitive sport or art','The outlet TRANSFORMS the energy positively']},
+    b:{name:'Displacement',emoji:'🎯',color:'var(--amber)',
+      items:['Feeling redirected to DIFFERENT (safer) target','Outlet may be harmless or harmful to others','Society may not benefit','Neurotic defense mechanism','Example: Anger at boss → kicks the dog','The feeling is the same — just aimed differently']},
+    shared:'Both involve redirecting emotional energy away from the original source.',
+    question:'Is the outlet SOCIALLY CONSTRUCTIVE and VALUED? YES → Sublimation. Is it just a different target (possibly harmful)? → Displacement.',
+    trap:'Working out when angry could be either. Exercising healthfully to channel energy = sublimation. Punching a wall in rage = displacement.'
+  },
+  {
+    id:'rf-proj', label:'Reaction Formation vs Projection',
+    a:{name:'Reaction Formation',emoji:'🔁',color:'var(--rose)',
+      items:['Person expresses OPPOSITE of what they feel','Feeling stays internal — just reversed in expression','Person shows warmth when actually feeling hostility','The opposite emotion is expressed BY THE PERSON','Feeling is transformed, not assigned elsewhere','Example: Resents child → excessively doting']},
+    b:{name:'Projection',emoji:'📽️',color:'var(--coral)',
+      items:['Person ASSIGNS their feeling to another person','Feeling moves from self to external target','Person sees anger in others when they are the angry one','The feeling is attributed to SOMEONE ELSE','Feeling is relocated, not reversed','Example: "You hate me" (when person hates them)']},
+    shared:'Both involve not acknowledging the real feeling directly.',
+    question:'Is the original feeling expressed as its OPPOSITE? → Reaction Formation. Is the feeling attributed to someone else as THEIR feeling? → Projection.',
+    trap:'Both involve "not admitting the real feeling." Reaction Formation shows the opposite. Projection shows you the other person\'s feeling.'
+  },
+  {
+    id:'conv-soma', label:'Conversion vs Somatization',
+    a:{name:'Conversion',emoji:'🦯',color:'var(--purple)',
+      items:['SPECIFIC neurological symptom (paralysis, blindness, mutism)','Identifiable emotional stressor that TRIGGERED it','Sudden, dramatic onset','Single or few highly specific symptoms','Symbolic relationship between symptom and conflict','May resolve when underlying conflict addressed']},
+    b:{name:'Somatization',emoji:'🩺',color:'var(--coral)',
+      items:['MULTIPLE diffuse physical complaints (many systems)','No single identifiable psychological trigger','Long-standing, chronic pattern over years','Many symptoms across different body systems','No clear symbolic connection to specific conflict','Often does not fully resolve']},
+    shared:'Both involve physical symptoms without full organic explanation.',
+    question:'ONE specific neurological symptom appearing AFTER an identifiable stressor? YES → Conversion. Long history of MANY vague physical complaints? → Somatization.',
+    trap:'Students use these interchangeably. Conversion is DRAMATIC, SPECIFIC, and TRIGGERED. Somatization is CHRONIC, DIFFUSE, and MULTIPLE.'
+  },
+  {
+    id:'reg-dep', label:'Regression vs Dependency',
+    a:{name:'Regression',emoji:'🍼',color:'var(--amber)',
+      items:['NEW behavior — previously functioned at higher level','Stress-triggered and situational','Temporary — resolves when stressor resolves','Behavior is developmentally earlier for THIS person','People say "this is completely unlike him/her"','Example: Toilet-trained child bedwets after divorce']},
+    b:{name:'Dependency',emoji:'🧍',color:'var(--ink3)',
+      items:['Long-standing pattern — not necessarily new','May not be stress-triggered at all','Often chronic, not situational','Person may have always needed significant support','Others describe it as "always been this way"','Can be personality trait or clinical presentation']},
+    shared:'Both involve relying on others for care and support.',
+    question:'Is this NEW behavior for this person, triggered by current stress? YES → Regression. Has the person always been this way? → Dependency (not necessarily a defense).',
+    trap:'Extremely dependent adult: if it\'s NEW and stress-triggered = Regression. If it\'s longstanding = Dependency.'
+  }
+];
+
+// ──────────────────────────────────────────
+// SPOT THE CLUE SCENARIOS
+// ──────────────────────────────────────────
+const CLUE_DATA = {
+  beginner:[
+    {
+      scenario:"A patient just received a cancer diagnosis. She tells the nurse: 'The lab definitely mixed up my results. I feel perfectly fine. There is absolutely nothing wrong with me.'",
+      options:['Denial','Rationalization','Regression','Suppression'],
+      correct:0,
+      keyClue:'"Mixed up my results" and "nothing wrong with me" — complete rejection of the diagnosis. Zero acknowledgment.',
+      rationale:'The patient is refusing to acknowledge the reality of the diagnosis at all — not minimizing it, not explaining it away, but rejecting it entirely. This is Denial. Rationalization would involve making a logical excuse for a BEHAVIOR. Regression involves reverting to childlike behavior. Suppression is conscious ("I\'ll deal with it later").',
+      whyNot:{'Rationalization':'Rationalization justifies a BEHAVIOR with a logical excuse — this patient is rejecting a FACT, not justifying an action.','Regression':'Regression would involve reverting to childlike behavior — not rejecting a diagnosis.','Suppression':'Suppression is conscious ("I\'ll deal with it later") — this patient shows no awareness of consciously setting anything aside.'}
+    },
+    {
+      scenario:"A nurse is very angry at her supervisor. She comes home and yells at her children for leaving their shoes in the hallway.",
+      options:['Projection','Displacement','Reaction Formation','Rationalization'],
+      correct:1,
+      keyClue:'Same feeling (anger) directed at a different, safer target (children instead of supervisor).',
+      rationale:'The nurse\'s anger belongs to the supervisor situation, but she redirects it toward her children over a minor issue. Same feeling, safer target = Displacement. Projection would have her experiencing the supervisor or children as angry at HER. Reaction Formation would have her express excessive warmth toward the supervisor.',
+      whyNot:{'Projection':'In projection, the nurse would attribute the anger to someone else — experiencing them as the angry one, not herself.','Reaction Formation':'Reaction Formation would have her express EXCESSIVE FRIENDLINESS toward the supervisor — the opposite of anger.','Rationalization':'Rationalization involves making excuses for a behavior, not redirecting a feeling.'}
+    },
+    {
+      scenario:"A 45-year-old man, previously very independent, is hospitalized with a serious illness. He now demands nurses do everything for him, cries when they leave, and refuses to make any decisions. His family says this is 'completely unlike him.'",
+      options:['Dependency','Regression','Denial','Compensation'],
+      correct:1,
+      keyClue:'"Completely unlike him" — this is NEW, stress-triggered behavior representing a return to earlier developmental functioning.',
+      rationale:'The phrase "completely unlike him" confirms he has regressed FROM a previously higher level of functioning under the stress of hospitalization. This is Regression — new, stress-triggered, developmental retreat. Dependency is a longstanding pattern. Denial involves rejecting the illness, not becoming childlike.',
+      whyNot:{'Dependency':'Dependency is a LONGSTANDING pattern — his family says this behavior is unlike him, confirming it is new.','Denial':'Denial involves rejecting the reality of the illness — he is participating in care, just in a childlike way.','Compensation':'Compensation involves excelling in one area to offset a weakness, not reverting to childlike behavior.'}
+    }
+  ],
+  intermediate:[
+    {
+      scenario:"A 28-year-old patient with anger management problems joins a kickboxing gym and trains intensely six days a week. He has not had a single violent incident in six months.",
+      options:['Displacement','Sublimation','Compensation','Reaction Formation'],
+      correct:1,
+      keyClue:'Aggressive impulse channeled into a SOCIALLY VALUED, CONSTRUCTIVE athletic outlet — not a harmful target.',
+      rationale:'The patient is taking an unacceptable impulse (aggression/violence) and channeling it into a socially valued, constructive activity. This is Sublimation — the most mature of the options. Displacement redirects to a different target that might still be harmful. Compensation involves excelling to offset a weakness, not channeling an impulse.',
+      whyNot:{'Displacement':'Displacement redirects the SAME feeling to a DIFFERENT TARGET — the target might still be harmful. Sublimation transforms it into something CONSTRUCTIVE and valued.','Compensation':'Compensation is about overcoming a perceived WEAKNESS by excelling elsewhere — not about redirecting an aggressive IMPULSE.','Reaction Formation':'Reaction Formation would have him express EXCESSIVE PACIFISM — the opposite of aggression.'}
+    },
+    {
+      scenario:"A patient whose husband just died begins discussing the neurological mechanisms of cardiac death with the nurse, reviewing pathophysiology in clinical detail. She shows no emotional distress during the entire conversation.",
+      options:['Suppression','Denial','Intellectualization','Rationalization'],
+      correct:2,
+      keyClue:'Clinical, detached, analytical discussion of something deeply personal — no emotional connection visible.',
+      rationale:'The patient is engaging with the topic (not suppressing or denying) but doing so entirely through an intellectual, analytical lens — avoiding the emotional experience entirely. This is Intellectualization. Suppression would involve consciously choosing to set the feeling aside. Denial would involve rejecting that the death occurred. Rationalization would involve making an excuse for a behavior.',
+      whyNot:{'Suppression':'Suppression is conscious ("I\'ll feel it later") — she is actively engaging with the topic, not setting it aside.','Denial':'She is clearly acknowledging the death — she is discussing its mechanisms. Denial would be refusing it happened.','Rationalization':'Rationalization justifies a BEHAVIOR — she is analyzing a medical event, not making an excuse.'}
+    },
+    {
+      scenario:"A patient frequently criticizes his partner for being 'jealous and controlling.' In couple\'s counseling, the therapist observes that the patient himself is intensely jealous and controlling.",
+      options:['Projection','Displacement','Reaction Formation','Rationalization'],
+      correct:0,
+      keyClue:'Patient attributes his OWN jealousy and controlling behavior TO his partner — experiencing it as their trait, not his.',
+      rationale:'The patient\'s own jealousy and controlling impulses are unacceptable to him, so he unconsciously assigns them to his partner. In his perception, the partner IS the jealous, controlling one — this is Projection. Displacement would have him direct these feelings toward someone else. Reaction Formation would have him express excessive trust and freedom.',
+      whyNot:{'Displacement':'Displacement redirects feelings to a different SAFE TARGET — Projection assigns the feeling to someone else as THEIR feeling.','Reaction Formation':'He would need to express excessive non-jealousy and total trust (the opposite). Instead he accurately describes his OWN pattern — but sees it in his partner.','Rationalization':'He is not making an excuse for his behavior — he is attributing a trait to someone else entirely.'}
+    }
+  ],
+  advanced:[
+    {
+      scenario:"A patient scheduled for major surgery tells the nurse briskly: 'The complication rate for this procedure is 3.2% in centers like this. I\'ve read every available study. The anesthesia risk profile is well-characterized.' Her voice is calm and clinical. She does not appear anxious.",
+      options:['Suppression','Denial','Intellectualization','Compensation'],
+      correct:2,
+      keyClue:'Detailed clinical engagement with a personally threatening topic — complete absence of emotional expression.',
+      rationale:'The patient is fully engaging with the reality of her surgery (no denial, no suppression) but processing it exclusively through analytical facts and statistics. The absence of any emotional expression about something personally threatening is the hallmark of Intellectualization — using cognition to create psychological distance from feeling.',
+      whyNot:{'Suppression':'She is clearly NOT setting it aside — she has researched it extensively. Suppression = "I\'ll deal with it later." She IS dealing with it, but only intellectually.','Denial':'She is fully aware of and engaging with the surgical risks. The opposite of denial.','Compensation':'Compensation would involve excelling in another area to offset a vulnerability — not researching surgical statistics.'}
+    },
+    {
+      scenario:"A mother who unconsciously feels resentful of her child volunteers for every school committee, organizes elaborate birthday parties, and regularly tells others her child is 'the most important thing in my life.' She appears visibly tense during most child-related activities.",
+      options:['Sublimation','Altruism','Reaction Formation','Compensation'],
+      correct:2,
+      keyClue:'Exaggerated, overcompensating positive behavior directed at the person the real feeling targets — combined with visible tension revealing the true underlying feeling.',
+      rationale:'The mother\'s real feeling (resentment) is replaced by its exaggerated opposite (devotion). The key indicators: the behavior is excessive and disproportionate, the visible tension reveals the real feeling is present beneath the performance, and the positive expression is specifically directed at the object of the real feeling. This is Reaction Formation. The "tells" are the visible tension and the disproportionate intensity.',
+      whyNot:{'Sublimation':'Sublimation channels an IMPULSE into constructive activity — not expressing the opposite emotion toward the same target.','Altruism':'Altruism involves helping others with genuine satisfaction. The mother\'s visible tension suggests her "devotion" is not genuinely satisfying.','Compensation':'Compensation would involve excelling in ANOTHER AREA to offset a weakness — she is overcompensating in the SAME relationship.'}
+    }
+  ],
+  overlap:[
+    {
+      scenario:"A nursing student who just failed her NCLEX exam tells her friends: 'I knew all the content — the exam just had terrible questions this time. Everyone I talked to agreed it was unusually hard and unfair.'",
+      options:['Denial','Rationalization','Minimization','Intellectualization'],
+      correct:1,
+      keyClue:'"Terrible questions," "unfair" — logical-sounding excuse that shifts responsibility away from personal performance.',
+      rationale:'The student acknowledges that she failed (no denial). She then provides a logical-sounding explanation that puts responsibility elsewhere: the questions were bad, not her preparation. This is Rationalization — using a plausible-sounding reason to justify or explain away a result. Minimization would say "it was just one exam, not a big deal." Intellectualization would have her analyzing NCLEX psychometrics without justifying herself.',
+      whyNot:{'Denial':'She is clearly acknowledging the failure — telling people about it. Denial would be "the results are wrong, I passed."','Minimization':'Minimization would downplay the importance: "It\'s just a test, not a huge deal." She is explaining it away, not downplaying it.','Intellectualization':'Intellectualization would involve emotionally detached analysis of NCLEX statistics — not justifying HER specific failure.'}
+    },
+    {
+      scenario:"A patient admitted with alcohol use disorder insists: 'I don\'t have a drinking problem. I just like to relax with a few drinks. Everyone in my family drinks the same way. My doctor is completely overreacting.'",
+      options:['Rationalization only','Denial only','Minimization only','Multiple mechanisms (Denial + Minimization + Rationalization)'],
+      correct:3,
+      keyClue:'Multiple mechanisms often operate simultaneously — this represents real clinical complexity.',
+      rationale:'Three mechanisms are present: "I don\'t have a drinking problem" = Denial (complete rejection). "Just like to relax with a few drinks" = Minimization (acknowledges drinking but drastically reduces its significance). "Everyone in my family drinks the same way" = Rationalization (logical-sounding justification that normalizes the behavior). On NCLEX, individual questions isolate one mechanism — but recognizing overlapping mechanisms demonstrates deep understanding. PRIMARY mechanism: Denial ("I don\'t have a drinking problem").',
+      whyNot:{'Rationalization only':'Rationalization alone doesn\'t explain "I don\'t have a drinking problem" which is complete rejection.','Denial only':'The patient then goes on to explain and justify the drinking — suggesting minimization and rationalization are also active.','Minimization only':'The statement "I don\'t have a drinking problem" is denial, not minimization.'}
+    }
+  ]
+};
+
+// ──────────────────────────────────────────
+// AVOIDANCE ANSWERS
+// ──────────────────────────────────────────
+const AVOIDANCE_MAP = {
+  anxiety:{css:'hl-blue',title:'Avoiding Anxiety',text:'When the trigger is anxiety, look for: <strong>Denial</strong> (if the threat is rejected entirely), <strong>Regression</strong> (childlike behavior reduces demands), <strong>Fantasy</strong> (escape to imagined safety), <strong>Rationalization</strong> (logic reduces perceived threat), or <strong>Suppression/Repression</strong> (anxiety pushed away consciously or unconsciously).'},
+  guilt:{css:'hl-rose',title:'Avoiding Guilt',text:'When guilt drives the defense, look for: <strong>Rationalization</strong> (justify the behavior), <strong>Undoing</strong> (ritual to cancel the guilt), <strong>Reaction Formation</strong> (overcompensate with opposite behavior), or <strong>Repression</strong> (make the guilty memory inaccessible).'},
+  conflict:{css:'hl-amber',title:'Avoiding Internal Conflict',text:'When pulled in two directions, look for: <strong>Reaction Formation</strong> (express the "right" feeling intensely), <strong>Sublimation</strong> (channel the impulse constructively), <strong>Conversion</strong> (conflict becomes a physical symptom), or <strong>Splitting</strong> (simplify complexity into all-good or all-bad).'},
+  shame:{css:'hl-coral',title:'Avoiding Shame',text:'When shame threatens self-worth, look for: <strong>Compensation</strong> (excel elsewhere to offset the shame source), <strong>Denial</strong> (reject what causes shame), <strong>Rationalization</strong> (explain away the shameful behavior), or <strong>Identification</strong> (become someone admirable).'},
+  pain:{css:'hl-purple',title:'Avoiding Emotional Pain',text:'When grief or emotional hurt is unbearable, look for: <strong>Repression</strong> (pain buried unconsciously), <strong>Dissociation</strong> (detach from the painful experience), <strong>Intellectualization</strong> (engage analytically, not emotionally), <strong>Humor</strong> (lighten with laughter while acknowledging), or <strong>Altruism</strong> (channel pain into purpose).'},
+  impulse:{css:'hl-teal',title:'Avoiding an Unacceptable Impulse',text:'When the trigger is a forbidden impulse (aggression, desire), look for: <strong>Sublimation</strong> (redirect constructively), <strong>Displacement</strong> (redirect to safer target), <strong>Reaction Formation</strong> (express the opposite), <strong>Projection</strong> (attribute it to someone else), or <strong>Repression</strong> (bury it entirely).'},
+  reality:{css:'hl-navy',title:'Avoiding a Painful Reality',text:'When reality itself is too threatening (diagnosis, loss, failure), look for: <strong>Denial</strong> (reject reality), <strong>Minimization</strong> (shrink it), <strong>Rationalization</strong> (explain it away), <strong>Fantasy</strong> (escape to alternate reality), <strong>Dissociation</strong> (detach from it), or <strong>Regression</strong> (retreat to a time before it existed).'}
+};
+
+// ──────────────────────────────────────────
+// DECISION TOOL TREE
+// ──────────────────────────────────────────
+const DMT = {
+  q:"Is the behavior or expressed emotion directed toward something OUTSIDE the person (another person, object, or situation)?",
+  yes:{
+    q:"Is the person ATTRIBUTING their own feeling to someone else — experiencing it as THAT PERSON'S feeling, not their own?",
+    yes:{result:{name:'Projection',def:'The person\'s own unacceptable feeling is attributed to someone else. They experience it as the other person\'s feeling, not their own.',ex:'"You\'re angry at me" (speaker is the angry one). Accusing others of traits you actually possess.'}},
+    no:{
+      q:"Is the feeling redirected to a DIFFERENT, SAFER target — not the original source of the feeling?",
+      yes:{result:{name:'Displacement',def:'The feeling belongs to the person — it\'s just delivered to the wrong address. Same emotion, different (safer) target.',ex:'Angry at supervisor → comes home and snaps at partner. Still feels the anger — wrong recipient.'}},
+      no:{
+        q:"Is the person expressing the OPPOSITE of what they actually feel — with disproportionate or exaggerated intensity?",
+        yes:{result:{name:'Reaction Formation',def:'The true feeling is replaced by its opposite, often expressed with exaggerated or performative intensity.',ex:'Resents a child → becomes obsessively devoted parent. Hostile toward coworker → excessive warmth and praise.'}},
+        no:{result:{name:'Passive Aggression',def:'Hostility expressed indirectly through passive behavior — procrastination, "forgetting," apparent compliance with covert sabotage.',ex:'"Sure, I\'ll get that done." (No intention of doing it. Forgets by deadline.)'}}
+      }
+    }
+  },
+  no:{
+    q:"Is the person DENYING or refusing to acknowledge reality in some way?",
+    yes:{
+      q:"Is the reality COMPLETELY rejected — no acknowledgment at all?",
+      yes:{result:{name:'Denial',def:'Complete refusal to accept a painful reality. The event or condition is treated as if it simply does not exist.',ex:'"I don\'t have cancer — the lab made a mistake."'}},
+      no:{result:{name:'Minimization',def:'The reality is acknowledged but dramatically reduced in perceived significance or severity.',ex:'"Yes, I had a little heart episode — it\'s really nothing serious."'}}
+    },
+    no:{
+      q:"Is there a PHYSICAL symptom without organic cause, OR does the person feel DETACHED from self or reality?",
+      yes:{
+        q:"Is there a SPECIFIC neurological symptom (paralysis, blindness, mutism) that appeared AFTER an identifiable emotional stressor?",
+        yes:{result:{name:'Conversion',def:'Psychological conflict expressed as a specific neurological symptom without organic cause. Unconscious — the symptom is entirely real to the person.',ex:'Develops sudden mutism the day before testifying in court. Arm paralysis before combat deployment.'}},
+        no:{result:{name:'Dissociation',def:'Detachment from sense of self, identity, or reality — feeling unreal, watching from outside oneself, time gaps.',ex:'"I watched it happen to me from the ceiling." Memory gaps involving sense of self — not just specific facts.'}}
+      },
+      no:{
+        q:"Is the person unable to access a SPECIFIC memory or feeling — WITHOUT knowing this material is buried?",
+        yes:{result:{name:'Repression',def:'Unconscious exclusion of distressing memory or feeling from awareness. The person genuinely doesn\'t know the material is buried.',ex:'Trauma survivor with no memory of a confirmed event. "I don\'t remember anything from that time."'}},
+        no:{
+          q:"Is the person using LOGIC or ANALYSIS — either to justify a BEHAVIOR or to avoid FEELING a situation?",
+          yes:{
+            q:"Is the person making a logical EXCUSE for something THEY specifically DID or DIDN\'T DO?",
+            yes:{result:{name:'Rationalization',def:'Creating logical-sounding justifications for one\'s own behavior, decisions, or outcomes — the real reason is less acceptable.',ex:'"I failed because the exam was poorly written." "I drank at the wedding because it was too stressful."'}},
+            no:{result:{name:'Intellectualization',def:'Using analytical thinking and facts to create emotional distance from a distressing situation — without justifying any behavior.',ex:'Terminal patient reviews survival statistics and clinical trials with no visible emotional response.'}}
+          },
+          no:{
+            q:"Is the person channeling impulses or pain into a CONSTRUCTIVE, VALUED activity and finding genuine meaning?",
+            yes:{
+              q:"Is the driver an UNACCEPTABLE IMPULSE (aggression, forbidden desire) being redirected constructively?",
+              yes:{result:{name:'Sublimation',def:'Unacceptable impulses redirected into socially valued, constructive activities. The energy is transformed, not just moved.',ex:'Intense aggression → competitive athletics or creative work. Forbidden impulses → art, surgery, advocacy.'}},
+              no:{result:{name:'Altruism',def:'Personal pain or suffering channeled into genuine service to others — finding meaning through helping.',ex:'Cancer survivor → peer support volunteer. Grieving parent → advocacy organization founder.'}}
+            },
+            no:{result:{name:'Suppression',def:'CONSCIOUS, deliberate choice to set aside a feeling or thought temporarily. The person is aware they are doing this.',ex:'"I\'m going to focus on work right now and process this tonight." Feeling is accessible — just parked.'}}
+          }
+        }
+      }
+    }
+  }
+};
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let currentLevel = 'beginner';
+let levelIndex = {beginner:0, intermediate:0, advanced:0, overlap:0};
+let dmtCurrent = DMT;
+let dmtStep = 0;
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ══════════════════════════════════════════
+// ACCORDION
+// ══════════════════════════════════════════
+function toggleAcc(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+// ══════════════════════════════════════════
+// AVOIDANCE SELECTOR
+// ══════════════════════════════════════════
+function selectAvoidance(chip, type) {
+  document.querySelectorAll('.aq-chip').forEach(c => c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const data = AVOIDANCE_MAP[type];
+  const el = document.getElementById('aqResult');
+  el.className = `hl ${data.css} mt16`;
+  el.innerHTML = `<div class="hl-title">${data.title}</div>${data.text}`;
+  el.style.display = 'block';
+}
+
+// ══════════════════════════════════════════
+// DM LIBRARY
+// ══════════════════════════════════════════
+function renderLib(filter) {
+  const grid = document.getElementById('dmGrid');
+  const list = filter === 'all' ? DM_DATA : DM_DATA.filter(d => d.category === filter);
+  grid.innerHTML = list.map(dm => `
+    <div class="dm-card ${dm.category}">
+      <span class="dm-emoji">${dm.emoji}</span>
+      <div class="dm-name">${dm.name}</div>
+      <div class="dm-plain">${dm.plain}</div>
+      <div class="dm-hallmark">💡 ${dm.hallmark}</div>
+      <div class="pill-row">
+        ${dm.tags.map(t => `<span class="pill ${tagColor(t)}">${t}</span>`).join('')}
+      </div>
+      <button class="dm-btn" onclick="openDMModal('${dm.id}')">📖 View Full Details →</button>
+    </div>
+  `).join('');
+}
+
+function tagColor(t) {
+  if(t.includes('Yield')||t.includes('Classic')) return 'pill-amber';
+  if(t.includes('Mature')||t.includes('Adaptive')||t.includes('Healthy')) return 'pill-green';
+  if(t.includes('Confused')) return 'pill-coral';
+  if(t.includes('NCLEX')||t.includes('Psychiatric')) return 'pill-purple';
+  return 'pill-blue';
+}
+
+function filterLib(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLib(filter);
+}
+
+// ══════════════════════════════════════════
+// DM MODAL
+// ══════════════════════════════════════════
+function openDMModal(id) {
+  const dm = DM_DATA.find(d => d.id === id);
+  if (!dm) return;
+  document.getElementById('mIcon').textContent = dm.emoji;
+  document.getElementById('mName').textContent = dm.name;
+  document.getElementById('mPills').innerHTML = dm.tags.map(t =>
+    `<span class="pill ${tagColor(t)}">${t}</span>`).join('');
+
+  document.getElementById('mt-overview').innerHTML = `
+    <div class="hl hl-blue mb8"><div class="hl-title">Definition</div>${dm.def}</div>
+    <div class="hl hl-amber mb8"><div class="hl-title">Plain English</div>${dm.plain}</div>
+    <div class="hl hl-coral mb8"><div class="hl-title">What the Ego Is Protecting From</div>${dm.protecting}</div>
+    <div class="hl hl-purple mb8"><div class="hl-title">Emotional Logic — Why the Mind Does This</div>${dm.emotionalLogic}</div>
+    <div class="hl hl-green"><div class="hl-title">🔑 Remember It This Way</div>${dm.remember}</div>
+  `;
+  document.getElementById('mt-examples').innerHTML = `
+    <div class="hl hl-blue mb8"><div class="hl-title">Classic Example</div>${dm.classicEx}</div>
+    <div class="hl hl-amber mb8"><div class="hl-title">Subtle / Less Obvious Example</div>${dm.subtleEx}</div>
+    <div class="hl hl-purple"><div class="hl-title">NCLEX-Style Example</div>${dm.nclexEx}</div>
+  `;
+  document.getElementById('mt-nclex').innerHTML = `
+    <div class="hl hl-amber mb8"><div class="hl-title">Hallmark Clue to Look For</div>${dm.hallmark}</div>
+    <div class="hl hl-purple mb8"><div class="hl-title">How It Appears in NCLEX Questions</div>${dm.nclexPattern}</div>
+    <div class="hl hl-blue"><div class="hl-title">Category</div>${dm.category.charAt(0).toUpperCase()+dm.category.slice(1)} Defense Mechanism</div>
+  `;
+  document.getElementById('mt-confused').innerHTML = `
+    <div class="hl hl-coral mb8"><div class="hl-title">Commonly Confused With</div>${dm.confusedWith}</div>
+    <div class="hl hl-amber"><div class="hl-title">Why Students Mix These Up — and How to Avoid It</div>${dm.whyMixed}</div>
+  `;
+
+  // Reset tabs
+  document.querySelectorAll('.m-tab').forEach((t,i) => t.classList.toggle('active', i===0));
+  document.querySelectorAll('.m-panel').forEach((p,i) => p.classList.toggle('active', i===0));
+  document.getElementById('dmModal').classList.add('open');
+}
+
+function closeDMModal() {
+  document.getElementById('dmModal').classList.remove('open');
+}
+
+function switchMTab(panelId, btn) {
+  document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.m-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// COMPARISONS
+// ══════════════════════════════════════════
+function renderCompareFilters() {
+  const row = document.getElementById('cmpFilterRow');
+  row.innerHTML = COMPARE_DATA.map((c,i) =>
+    `<button class="cmp-btn ${i===0?'active':''}" onclick="showCompare('${c.id}',this)">${c.label}</button>`
+  ).join('');
+  showCompare(COMPARE_DATA[0].id, row.firstChild);
+}
+
+function showCompare(id, btn) {
+  document.querySelectorAll('.cmp-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const c = COMPARE_DATA.find(x => x.id === id);
+  if(!c) return;
+  document.getElementById('compareContent').innerHTML = `
+    <div class="cmp-wrap">
+      <div class="cmp-header">
+        <div class="cmp-col">
+          <div class="cmp-title" style="color:${c.a.color}">${c.a.emoji || ''} ${c.a.name}</div>
+          ${c.a.items.map((item,i) => `<div class="cmp-item ${i===0?'key-item':''}">${item}</div>`).join('')}
+        </div>
+        <div class="cmp-mid">
+          <div class="vs-badge">VS</div>
+          <div style="font-size:10px;color:var(--ink3);margin-top:8px;text-align:center;font-style:italic;">${c.shared}</div>
+        </div>
+        <div class="cmp-col">
+          <div class="cmp-title" style="color:${c.b.color}">${c.b.emoji || ''} ${c.b.name}</div>
+          ${c.b.items.map((item,i) => `<div class="cmp-item ${i===0?'key-item':''}">${item}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🤔 How to Tell Them Apart</div>
+      <div class="hl hl-purple mb8">
+        <div class="hl-title">The Deciding Question</div>
+        ${c.question}
+      </div>
+      <div class="hl hl-coral">
+        <div class="hl-title">⚠️ Common NCLEX Trap</div>
+        ${c.trap}
+      </div>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════
+// SPOT THE CLUE
+// ══════════════════════════════════════════
+function setLevel(level, btn) {
+  currentLevel = level;
+  document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderClue();
+}
+
+function renderClue() {
+  const scenarios = CLUE_DATA[currentLevel];
+  if (!scenarios || !scenarios.length) {
+    document.getElementById('clueContent').innerHTML = '<div class="card"><p style="color:var(--ink2);">Scenarios for this level are coming soon!</p></div>';
+    return;
+  }
+  const idx = levelIndex[currentLevel] % scenarios.length;
+  const sc = scenarios[idx];
+  document.getElementById('clueContent').innerHTML = `
+    <div class="clue-card">
+      <div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">
+        Scenario ${idx+1} of ${scenarios.length} &nbsp;·&nbsp; ${currentLevel.charAt(0).toUpperCase()+currentLevel.slice(1)}
+      </div>
+      <div class="clue-scenario">${sc.scenario}</div>
+      <div style="font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:12px;">Which defense mechanism is being demonstrated?</div>
+      <div class="clue-opts" id="clueOpts">
+        ${sc.options.map((opt,i) =>
+          `<div class="clue-opt" id="clue-opt-${i}" onclick="checkClue(${i})">${opt}</div>`
+        ).join('')}
+      </div>
+      <div class="feedback-wrap" id="clueFeedback"></div>
+      <div class="q-nav">
+        <button class="btn btn-secondary" onclick="nextClue()">Next Scenario →</button>
+        <button class="btn btn-secondary" onclick="shuffleClue()">🔀 Shuffle</button>
+      </div>
+    </div>
+  `;
+}
+
+function checkClue(chosen) {
+  const scenarios = CLUE_DATA[currentLevel];
+  const idx = levelIndex[currentLevel] % scenarios.length;
+  const sc = scenarios[idx];
+  const opts = document.querySelectorAll('.clue-opt');
+  opts.forEach((opt, i) => {
+    opt.classList.add('locked');
+    if (i === sc.correct) opt.classList.add(chosen === sc.correct && i === chosen ? 'correct' : 'show-correct');
+    if (i === chosen && i !== sc.correct) opt.classList.add('wrong');
+    if (i === chosen && i === sc.correct) {
+      opt.classList.remove('show-correct');
+      opt.classList.add('correct');
+    }
+  });
+  const fb = document.getElementById('clueFeedback');
+  const isCorrect = chosen === sc.correct;
+  fb.innerHTML = `
+    <div class="hl ${isCorrect ? 'hl-green' : 'hl-coral'}">
+      <div class="hl-title">${isCorrect ? '✅ Correct!' : `❌ Incorrect — The answer is: ${sc.options[sc.correct]}`}</div>
+      <strong>Key Clue:</strong> ${sc.keyClue}<br><br>
+      <strong>Rationale:</strong> ${sc.rationale}
+    </div>
+    <div class="hl hl-amber mt8">
+      <div class="hl-title">Why Not the Others?</div>
+      ${Object.entries(sc.whyNot).map(([k,v]) => `<strong>${k}:</strong> ${v}<br>`).join('')}
+    </div>
+  `;
+  fb.classList.add('shown');
+}
+
+function nextClue() {
+  levelIndex[currentLevel]++;
+  renderClue();
+}
+
+function shuffleClue() {
+  const max = CLUE_DATA[currentLevel].length;
+  levelIndex[currentLevel] = Math.floor(Math.random() * max);
+  renderClue();
+}
+
+// ══════════════════════════════════════════
+// DECISION TOOL (DMT)
+// ══════════════════════════════════════════
+function openDMT() {
+  dmtCurrent = DMT;
+  dmtStep = 0;
+  document.getElementById('dmtOverlay').classList.add('open');
+  renderDMT();
+}
+
+function closeDMT() {
+  document.getElementById('dmtOverlay').classList.remove('open');
+}
+
+function renderDMT() {
+  const maxSteps = 6;
+  const dots = document.getElementById('dmtStepDots');
+  dots.innerHTML = Array.from({length:maxSteps}, (_,i) =>
+    `<div class="dmt-dot ${i < dmtStep ? 'done' : i === dmtStep ? 'current' : ''}"></div>`
+  ).join('');
+
+  const body = document.getElementById('dmtBody');
+
+  if (dmtCurrent.result) {
+    body.innerHTML = `
+      <div class="dmt-result shown">
+        <div class="dmt-result-name">🎯 ${dmtCurrent.result.name}</div>
+        <div style="font-size:12px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Most Likely Defense Mechanism</div>
+        <div class="dmt-result-def">${dmtCurrent.result.def}</div>
+        <div class="dmt-result-ex">${dmtCurrent.result.ex}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <button class="dmt-restart" onclick="openDMT()">🔄 Start Over</button>
+          <button class="dmt-restart" style="background:var(--blue);" onclick="closeDMT();showSection('s3',document.querySelectorAll('.nav-btn')[2]);openDMModal('${dmtCurrent.result.name.toLowerCase().replace(/\s+/g,'')}')">📖 View Full Details</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  body.innerHTML = `
+    <div class="dmt-q">${dmtCurrent.q}</div>
+    <div class="dmt-choices">
+      <button class="dmt-yes" onclick="dmtAnswer('yes')">✅ Yes</button>
+      <button class="dmt-no" onclick="dmtAnswer('no')">❌ No</button>
+    </div>
+  `;
+}
+
+function dmtAnswer(dir) {
+  dmtCurrent = dmtCurrent[dir];
+  dmtStep++;
+  renderDMT();
+}
+
+// ══════════════════════════════════════════
+// SEARCH
+// ══════════════════════════════════════════
+function openSearch() {
+  document.getElementById('searchOverlay').classList.add('open');
+  handleSearch(document.getElementById('searchInput').value);
+}
+
+function closeSearch() {
+  document.getElementById('searchOverlay').classList.remove('open');
+}
+
+function handleSearch(query) {
+  const q = query.toLowerCase().trim();
+  const box = document.getElementById('searchResults');
+  if (!q) {
+    box.innerHTML = '<div style="padding:20px;text-align:center;color:var(--ink3);font-size:14px;">Start typing to search defense mechanisms, examples, or clues…</div>';
+    return;
+  }
+  const results = DM_DATA.filter(dm =>
+    dm.name.toLowerCase().includes(q) ||
+    dm.plain.toLowerCase().includes(q) ||
+    dm.hallmark.toLowerCase().includes(q) ||
+    dm.classicEx.toLowerCase().includes(q) ||
+    dm.nclexEx.toLowerCase().includes(q) ||
+    dm.tags.some(t => t.toLowerCase().includes(q))
+  );
+  if (!results.length) {
+    box.innerHTML = '<div style="padding:20px;text-align:center;color:var(--ink3);font-size:14px;">No results found. Try a different term.</div>';
+    return;
+  }
+  box.innerHTML = results.map(dm => `
+    <div class="sr-item" onclick="closeSearch();showSection('s3',document.querySelectorAll('.nav-btn')[2]);setTimeout(()=>openDMModal('${dm.id}'),100)">
+      <span style="font-size:22px;">${dm.emoji}</span>
+      <div>
+        <div class="sr-name">${dm.name}</div>
+        <div class="sr-sub">${dm.plain}</div>
+      </div>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;color:var(--ink4);">${dm.category}</span>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderLib('all');
+  renderCompareFilters();
+  renderClue();
+  // Close modals on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeDMModal();
+      closeDMT();
+      closeSearch();
+    }
+  });
+});
+</script>
+</body>
+</html>
